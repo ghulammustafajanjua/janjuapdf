@@ -139,7 +139,7 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
       <label for="langs">Languages (separate with commas)</label><input type="text" id="langs" maxlength="200" dir="auto" placeholder="e.g. English, Urdu, Arabic (basic)">
       <label for="certs">Certificates or training (one per line, optional)</label><textarea id="certs" rows="2" dir="auto" maxlength="800"></textarea>
       <div class="cv-two">
-        <div><label for="color">Colour</label><select id="color"><option value="blue">Blue</option><option value="dark">Dark grey</option><option value="green">Green</option><option value="red">Red</option></select></div>
+        <div><label for="color">Color</label><select id="color"><option value="blue">Blue</option><option value="dark">Dark gray</option><option value="green">Green</option><option value="red">Red</option></select></div>
         <div><label for="psize">Page size</label><select id="psize"><option value="a4">A4</option><option value="letter">Letter (US)</option></select></div>
       </div>
     </div>
@@ -154,7 +154,7 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use CV Maker</h2>
-<ol><li>Fill in your name, job title and contact details. You can add a photo if the job asks for one.</li><li>Add your jobs and your education. For each job, write your duties and achievements one per line.</li><li>Add your skills and languages, choose a colour, then press Create CV PDF and download your CV.</li></ol>
+<ol><li>Fill in your name, job title and contact details. You can add a photo if the job asks for one.</li><li>Add your jobs and your education. For each job, write your duties and achievements one per line.</li><li>Add your skills and languages, choose a color, then press Create CV PDF and download your CV.</li></ol>
 <h2>When to use CV Maker</h2>
 <p>Most jobs ask for a CV as a PDF. A PDF looks the same on every phone and computer, so the employer sees your CV exactly as you made it. This tool gives you a clean one-column layout with clear headings, which is easy for recruiters to read and for job websites to scan.</p><p>You do not need Word or a design app. If you tick "Remember my CV", you can come back later on the same phone or computer, update your latest job and download a new copy in a minute.</p>
 <h2>Tips for a strong CV</h2>
@@ -215,7 +215,7 @@ $('photo').onchange=async e=>{
   try{
     const u=URL.createObjectURL(f),im=new Image();
     await new Promise((ok,bad)=>{im.onload=ok;im.onerror=bad;im.src=u;});URL.revokeObjectURL(u);
-    // crop to a 4:5 portrait from the centre, max 480 x 600
+    // crop to a 4:5 portrait from the center, max 480 x 600
     const r=4/5,w=im.naturalWidth,h=im.naturalHeight;let sw=w,sh=h;if(w/h>r)sw=h*r;else sh=w/r;
     const c=document.createElement('canvas');c.width=Math.round(Math.min(480,sw));c.height=Math.round(c.width/r);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';

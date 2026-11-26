@@ -124,7 +124,7 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <h2>Tips for the best result</h2>
 <ul><li>Delete empty rows and columns in Excel first so the PDF is tidy.</li><li>Leave the layout on Automatic so wide sheets are printed sideways.</li><li>Put a clear title in the first row of each sheet, so readers know what they are looking at.</li><li>Keep the original .xlsx file for future changes.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>Is it free?</h3><p>Yes. It is free, needs no account and adds no watermark.</p><h3>Is my file uploaded?</h3><p>No. The PDF is made in your browser, so your data stays on your device.</p><h3>Are formulas, colours and charts kept?</h3><p>The values you see are kept in a clean table with page numbers. Colours, charts, pictures and formulas are not copied.</p><h3>What about many sheets?</h3><p>Every sheet with data gets its own section, starting on a new page with the sheet name on top.</p><h3>Can I convert an old .xls file?</h3><p>Open it in Excel or Google Sheets and save it as .xlsx or .csv first.</p>
+<h3>Is it free?</h3><p>Yes. It is free, needs no account and adds no watermark.</p><h3>Is my file uploaded?</h3><p>No. The PDF is made in your browser, so your data stays on your device.</p><h3>Are formulas, colors and charts kept?</h3><p>The values you see are kept in a clean table with page numbers. Colors, charts, pictures and formulas are not copied.</p><h3>What about many sheets?</h3><p>Every sheet with data gets its own section, starting on a new page with the sheet name on top.</p><h3>Can I convert an old .xls file?</h3><p>Open it in Excel or Google Sheets and save it as .xlsx or .csv first.</p>
 <h2>Related guides</h2>
 <p class="more"><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One</a><a href="/how-to-compress-pdf-for-email">How to Make a PDF Smaller for Email</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
@@ -595,7 +595,7 @@ async function word2pdfApply(){
 }
 // ---- Excel to PDF ----
 function x2pInit(){
-  const w=c4Note('Turns each sheet of an Excel file (.xlsx) or a .csv file into a clean table in a PDF. Values are kept; colours, charts and formulas are not. Wide sheets are printed sideways.');
+  const w=c4Note('Turns each sheet of an Excel file (.xlsx) or a .csv file into a clean table in a PDF. Values are kept; colors, charts and formulas are not. Wide sheets are printed sideways.');
   const o=document.createElement('div');o.className='opts';o.innerHTML=`<div><label>Page layout</label><select id="x2_or"><option value="auto">Automatic</option><option value="landscape">Landscape (sideways)</option><option value="portrait">Portrait (upright)</option></select></div><div><label>Header row</label><select id="x2_hd"><option value="1">First row is a header</option><option value="0">No header row</option></select></div>`;w.insertAdjacentElement('afterend',o);
 }
 function c4Csv(t){const rows=[];let row=[],cell='',q=false;const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';

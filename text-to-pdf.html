@@ -95,7 +95,7 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
     <h1>Text to PDF</h1><p class="sub">Type or paste text, or open a .txt file, and save it as a clean PDF. English, Urdu and Arabic all work.</p>
     <label for="txt">Your text</label>
     <textarea id="txt" rows="12" dir="auto" placeholder="Type or paste your text here..." style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;resize:vertical"></textarea>
-    <p style="margin:6px 0 0;font-size:13px;color:var(--mute)"><span id="cnt">0 characters</span> &middot; or <a href="#" id="openTxt" style="color:var(--brand);font-weight:600">open a .txt file</a></p>
+    <p style="margin:6px 0 0;font-size:13px;color:var(--mute)"><span id="cnt">0 characters</span> &middot; or <button type="button" id="openTxt" style="font:inherit;color:var(--brand);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">open a .txt file</button></p>
     <input type="file" id="fi" class="hide" accept=".txt,text/plain">
     <div class="opts">
       <div><label for="psize">Page size</label><select id="psize"><option value="a4" selected>A4</option><option value="letter">Letter (US)</option></select></div>
