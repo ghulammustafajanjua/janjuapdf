@@ -476,7 +476,7 @@ async compress(){
       else{out=last;note='We could not get this file under '+kb(target)+'. This is the smallest version we can make while keeping it readable. To go smaller, remove pages you do not need with Delete PDF Pages, or split the file into parts.';}
     }
   }
-  if(out.byteLength>=before*0.97)throw new Error('This PDF is already small ('+kb(before)+'). We could not make it smaller. Try the other method.');
+  if(out.byteLength>=before*0.97)throw new Error(!target&&opt('mode')==='light'?'The Light method could not make this PDF ('+kb(before)+') smaller. Its pages are probably pictures, for example a scan. Choose the Strong method and try again.':'This PDF ('+kb(before)+') is already well compressed, so we could not make it smaller. Try the Light method, or remove pages you do not need with Delete PDF Pages.');
   const a=dl(out,baseName(f)+'-compressed.pdf',PDF);
   const p=document.createElement('p');p.innerHTML='<b>Before:</b> '+kb(before)+' &rarr; <b>After:</b> '+kb(out.byteLength)+' (saved '+Math.round((1-out.byteLength/before)*100)+'%)'+(note?'<br>'+note:'');
   $('res').insertBefore(p,a);
