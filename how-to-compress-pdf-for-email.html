@@ -14,7 +14,8 @@
 <meta property="og:url" content="https://janjuapdf.com/how-to-compress-pdf-for-email">
 <meta property="og:image" content="https://janjuapdf.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Make a PDF Smaller for Email (Free, No Upload)", "description": "A simple guide to reducing PDF file size so it fits email and upload limits. Learn which method to use for scans, photos and text documents.", "datePublished": "2026-10-11", "dateModified": "2026-10-11", "mainEntityOfPage": "https://janjuapdf.com/how-to-compress-pdf-for-email", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Make a PDF Smaller for Email (Free, No Upload)", "description": "A simple guide to reducing PDF file size so it fits email and upload limits. Learn which method to use for scans, photos and text documents.", "datePublished": "2026-10-11", "dateModified": "2026-12-05", "mainEntityOfPage": "https://janjuapdf.com/how-to-compress-pdf-for-email", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the maximum PDF size I can send by Gmail?","acceptedAnswer":{"@type":"Answer","text":"A personal Gmail account can send up to 25 MB of attachments in one email. If the PDF is bigger, Gmail adds it as a Google Drive link instead of an attachment."}},{"@type":"Question","name":"How do I send a PDF that is bigger than 25 MB?","acceptedAnswer":{"@type":"Answer","text":"Compress it first with the Strong method. In my test a 24.72 MB scan became 1.97 MB. If it must stay big, split it into parts with Split PDF, or upload it to Google Drive or OneDrive and send the link."}},{"@type":"Question","name":"Will compressing make my PDF blurry?","acceptedAnswer":{"@type":"Answer","text":"With Balanced or Best quality, normal text usually stays easy to read. Smallest file can make fine print softer. Open the new file and zoom in on small numbers and signatures before you send it."}},{"@type":"Question","name":"Why did the Light method not make my PDF smaller?","acceptedAnswer":{"@type":"Answer","text":"Light only repacks the file and keeps every image as it is. A scanned PDF is made of page images, so Light cannot shrink it. Use the Strong method for scans and photo PDFs."}},{"@type":"Question","name":"Is my PDF uploaded when I compress it?","acceptedAnswer":{"@type":"Answer","text":"No. The compression runs inside your own browser, so the file never leaves your device."}}]}</script>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mute:#667085;--brand:#e5322d;--line:#e4e7ee}
 *{box-sizing:border-box}
@@ -42,7 +43,7 @@ a{color:var(--brand)}
 li{margin:4px 0}
 footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute);margin:0 6px}
-</style>
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#f6f7fb}.tablewrap{overflow-x:auto}figure{margin:18px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369534735304653" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ88WKFD40"></script>
@@ -61,9 +62,18 @@ footer a{color:var(--mute);margin:0 6px}
 <header><div class="wrap nav"><a class="logo" href="/">Janjua<span>PDF</span></a><a class="home" href="/">&larr; Back to tools</a></div></header>
 <main class="wrap">
 <h1>How to Make a PDF Smaller for Email (Free, No Upload)</h1>
-<p class="meta">Published October 11, 2026 &middot; JanjuaPDF guides</p>
+<p class="meta">Published October 11, 2026 &middot; Updated December 5, 2026 &middot; JanjuaPDF guides</p>
 <p><a class="cta" href="/compress-pdf">Compress a PDF now</a></p>
-<p>You attach a PDF to an email and get an error: the file is too large. Many email services accept attachments only up to roughly 20 to 25 MB, and some websites and job portals allow far less, sometimes just 1 or 2 MB. The exact limit depends on your provider, so check it before you start. This guide shows how to shrink a PDF in a few clicks without installing anything.</p>
+<p>You attach a PDF to an email and get an error: the file is too large. Most email services accept attachments only up to 20 or 25 MB (see the table below), and some websites and job portals allow far less, sometimes just 1 or 2 MB. This guide shows how to shrink a PDF in a few clicks without installing anything.</p>
+<h2>Email attachment limits</h2>
+<p>I checked the official help pages of the biggest email services on 5 December 2026:</p>
+<div class="tablewrap"><table>
+<tr><th>Email service</th><th>Attachment limit</th><th>What happens with a bigger file</th></tr>
+<tr><td>Gmail (personal account)</td><td>25 MB for all attachments together</td><td>Gmail turns the file into a Google Drive link instead</td></tr>
+<tr><td>Outlook.com / Hotmail</td><td>20 MB</td><td>Microsoft suggests sending a OneDrive link</td></tr>
+<tr><td>Yahoo Mail</td><td>25 MB for all attachments together</td><td>Send a cloud storage link instead</td></tr>
+</table></div>
+<p>Work and school email can have a different limit, set by your company or school. The limit is for <b>all attachments together</b>, so two 15 MB PDFs will not fit in one Gmail message. The person you send to also has a limit, so the safest choice is to keep the PDF well under the limit, for example under 10 MB.</p>
 <h2>Why are some PDFs so big?</h2>
 <p>The size of a PDF depends mostly on what is inside it. A document that is only text is usually small. A PDF full of photos, or a scan made by a phone or scanner, is large because every page is basically a big picture. If your file is large, the cause is almost always images.</p>
 <h2>Step by step: compress a PDF</h2>
@@ -87,12 +97,31 @@ footer a{color:var(--mute);margin:0 6px}
 <li><b>Best quality</b> keeps pages sharper, with a smaller saving.</li>
 </ul>
 <p class="note">Tip: start with Balanced. If the file is still too large, try Smallest. If the result looks too blurry, go back to Best quality.</p>
+<h2>My test: a 25 MB scan made small enough for any email</h2>
+<p>On 5 December 2026 I made a 10-page test PDF that looks like a scan of A4 paper at 300 DPI, with normal size text, numbers and dates on every page. It was <b>24.72 MB</b>, right at Gmail's limit and too big for Outlook. Then I compressed it with our <a href="/compress-pdf">Compress PDF</a> tool in Chrome on a laptop:</p>
+<div class="tablewrap"><table>
+<tr><th>Setting</th><th>New size</th><th>Saved</th><th>Time</th></tr>
+<tr><td>Light</td><td>No change</td><td>0%</td><td>-</td></tr>
+<tr><td>Strong, Best quality</td><td>3.95 MB</td><td>84%</td><td>About 9 seconds</td></tr>
+<tr><td>Strong, Balanced</td><td>1.97 MB</td><td>92%</td><td>About 9 seconds</td></tr>
+<tr><td>Strong, Smallest file</td><td>770 KB</td><td>96%</td><td>About 6 seconds</td></tr>
+<tr><td>Target size: Under 2 MB</td><td>1.39 MB</td><td>94%</td><td>About 15 seconds</td></tr>
+</table></div>
+<figure><img src="/compress-pdf-email-test.jpg" width="950" height="666" loading="lazy" alt="Compress PDF tool showing a 10-page scanned PDF reduced from 24.72 MB to 1.97 MB with the Strong method and Balanced quality"><figcaption>The 10-page test scan: 24.72 MB down to 1.97 MB with Strong and Balanced.</figcaption></figure>
+<p><b>What I learned:</b></p>
+<ul>
+<li><b>Light did not help at all.</b> The pages of a scan are pictures, and Light does not touch pictures. For scans, use Strong.</li>
+<li><b>Balanced was enough.</b> The 1.97 MB file fits easily in Gmail, Outlook and Yahoo, and when I opened it, every line of text and every number was still easy to read.</li>
+<li><b>Even Best quality was small enough.</b> If your document has very small print, Best quality (3.95 MB here) is still far below every email limit.</li>
+<li><b>Your result will be different.</b> Real scans with photos, colour or stamps can stay bigger. Always open the new file and check it before you send it.</li>
+</ul>
 <h2>What if the file does not get smaller?</h2>
 <p>Some PDFs are already well compressed, and trying to shrink them again can make them bigger. In that case the tool tells you instead of giving you a larger file. Here are other ways to cut the size:</p>
 <ul>
 <li><b>Remove pages you do not need</b> with <a href="/delete-pdf-pages">Delete PDF Pages</a>.</li>
 <li><b>Send the document in parts.</b> Use <a href="/split-pdf">Split PDF</a> to make two smaller files.</li>
 <li><b>Try the other method.</b> A file that does not shrink with Light often shrinks with Strong.</li>
+<li><b>Send a link instead.</b> For a file that must stay big, upload it to Google Drive or OneDrive and send the link in your email.</li>
 </ul>
 <h2>Good habits</h2>
 <ul>
@@ -102,6 +131,17 @@ footer a{color:var(--mute);margin:0 6px}
 </ul>
 <h2>Is it safe?</h2>
 <p>Yes. The compression runs inside your own web browser, so your PDF is not uploaded to our servers. That matters for documents like ID copies, contracts and invoices.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the maximum PDF size I can send by Gmail?</h3>
+<p>A personal Gmail account can send up to 25 MB of attachments in one email. If the PDF is bigger, Gmail adds it as a Google Drive link instead of an attachment.</p>
+<h3>How do I send a PDF that is bigger than 25 MB?</h3>
+<p>Compress it first with the Strong method. In my test a 24.72 MB scan became 1.97 MB. If it must stay big, split it into parts with Split PDF, or upload it to Google Drive or OneDrive and send the link.</p>
+<h3>Will compressing make my PDF blurry?</h3>
+<p>With Balanced or Best quality, normal text usually stays easy to read. Smallest file can make fine print softer. Open the new file and zoom in on small numbers and signatures before you send it.</p>
+<h3>Why did the Light method not make my PDF smaller?</h3>
+<p>Light only repacks the file and keeps every image as it is. A scanned PDF is made of page images, so Light cannot shrink it. Use the Strong method for scans and photo PDFs.</p>
+<h3>Is my PDF uploaded when I compress it?</h3>
+<p>No. The compression runs inside your own browser, so the file never leaves your device.</p>
 <h2>Free tools mentioned in this guide</h2>
 <ul><li><a href="/compress-pdf">Compress PDF</a></li><li><a href="/split-pdf">Split PDF</a></li><li><a href="/delete-pdf-pages">Delete PDF Pages</a></li></ul>
 <h2>More guides</h2>
