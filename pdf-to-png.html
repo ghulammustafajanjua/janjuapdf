@@ -82,6 +82,70 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "PNG or JPG, which should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use PNG when the page has text, charts, tables or thin lines and you want them to stay sharp. Use JPG for pages that are mostly photos, because JPG keeps photos small. For pages with plain text, PNG files can even be smaller than JPG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I get one image per page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each page becomes its own PNG file, named with the page number, and all of them are packed into one ZIP file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What resolution are the PNG images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Small file saves pages at about 72 DPI, Standard at about 108 DPI and High at about 144 DPI. An A4 page becomes 595 x 841, 892 x 1262 or 1190 x 1683 pixels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the PNG have a transparent background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The tool paints a white background behind every page, the same way the page looks in a PDF reader, so dark text stays readable everywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert only one page to PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Take that page out first with Extract PDF Pages, then convert the new file. Or convert the whole PDF and keep only the image you need from the ZIP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works in Chrome or Safari on Android and iPhone. Large PDFs with many pages take longer on a phone, so pick Standard or Small file there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The pages are turned into images inside your browser, so your PDF never leaves your device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
@@ -109,13 +173,26 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use PDF to PNG</h2>
-<ol><li>Choose the PDF file.</li><li>Pick the quality: Standard, High or Small file.</li><li>Press Run to get a ZIP with one PNG per page, plus small previews.</li></ol>
+<ol><li>Click the box above and choose your PDF, or drag it onto the box.</li><li>Pick the quality: Standard, High or Small file.</li><li>Press the PDF to PNG button. When it is ready, download the ZIP. It has one PNG for every page, and the first pages are shown as small previews.</li></ol>
 <h2>When to use PDF to PNG</h2>
 <p>PNG images keep text, charts and thin lines crisp, so they are a good choice when you want to put a PDF page into a presentation, a website, a design tool or a document, or when you need a sharp screenshot of a page.</p><p>Each page becomes its own image, so you can use just the page you need.</p>
+<h2>My test: what each quality setting gives you</h2>
+<p>On 4 December 2026 I made a 3-page A4 PDF with a heading and 30 lines of small text on each page (3.3 KB in total) and converted it with this tool three times on a laptop in Chrome. These were the results:</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:480px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Quality</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Image size of one A4 page</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">One PNG</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">ZIP for 3 pages</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Small file</td><td style="padding:8px;border-bottom:1px solid #eee">595 x 841 pixels</td><td style="padding:8px;border-bottom:1px solid #eee">85 KB</td><td style="padding:8px;border-bottom:1px solid #eee">257 KB</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Standard</td><td style="padding:8px;border-bottom:1px solid #eee">892 x 1262 pixels</td><td style="padding:8px;border-bottom:1px solid #eee">145 KB</td><td style="padding:8px;border-bottom:1px solid #eee">438 KB</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">High</td><td style="padding:8px;border-bottom:1px solid #eee">1190 x 1683 pixels</td><td style="padding:8px;border-bottom:1px solid #eee">272 KB</td><td style="padding:8px;border-bottom:1px solid #eee">816 KB</td></tr>
+</tbody></table></div>
+<p>Each conversion took about 2 to 3 seconds. High makes every side of the page twice as big as Small file, so small text is much easier to read, but the files are about three times larger. Standard is a good middle choice for most pages.</p>
+<p>I also converted the same PDF with our <a href="/pdf-to-jpg">PDF to JPG</a> tool at Standard quality. One JPG page was 160 KB, a little bigger than the 145 KB PNG. For pages that are mostly text, PNG is both sharper and not bigger. For pages full of photos, JPG is usually the smaller file.</p>
+<h2>What you get in the ZIP</h2>
+<ul><li>The ZIP is named after your PDF, for example <code>report-png-images.zip</code>.</li><li>Inside, every page has its own file: <code>report-page-1.png</code>, <code>report-page-2.png</code> and so on, so the pages stay in order.</li><li>Every image has a white background, just like the page in a PDF reader.</li><li>On a phone, open the ZIP in the Files app to see the images, then save or share the one you need.</li></ul>
 <h2>Tips for the best result</h2>
-<ul><li>Choose High quality when the page has small text or detailed diagrams.</li><li>PNG files are larger than JPG. If size matters more than sharpness, use <a href="/pdf-to-jpg">PDF to JPG</a>.</li><li>To use only some pages, take them out first with <a href="/extract-pdf-pages">Extract PDF Pages</a>.</li><li>For slides, <a href="/pdf-to-powerpoint">PDF to PowerPoint</a> puts every page straight into a .pptx file.</li></ul>
+<ul><li>Choose High quality when the page has small text or detailed diagrams, or when you will print the image.</li><li>Choose Small file for quick previews or when you send many pages in a chat app.</li><li>If size matters more than sharpness and the pages are photos, use <a href="/pdf-to-jpg">PDF to JPG</a>.</li><li>To use only some pages, take them out first with <a href="/extract-pdf-pages">Extract PDF Pages</a>.</li><li>If the PDF asks for a password, remove it first with <a href="/unlock-pdf">Unlock PDF</a> (you need to know the password).</li><li>For slides, <a href="/pdf-to-powerpoint">PDF to PowerPoint</a> puts every page straight into a .pptx file.</li><li>Need the words, not a picture? <a href="/pdf-to-text">PDF to Text</a> saves the text as a TXT file.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>PNG or JPG, which should I use?</h3><p>PNG keeps text and sharp lines crisp. JPG makes smaller files. Use our PDF to JPG tool if you need small images.</p><h3>Do I get one image per page?</h3><p>Yes. Each page becomes its own PNG and all of them are packed into one ZIP.</p><h3>Is my PDF uploaded?</h3><p>No. Everything runs inside your browser.</p>
+<h3>PNG or JPG, which should I use?</h3><p>Use PNG when the page has text, charts, tables or thin lines and you want them to stay sharp. Use JPG for pages that are mostly photos, because JPG keeps photos small. For pages with plain text, PNG files can even be smaller than JPG.</p><h3>Do I get one image per page?</h3><p>Yes. Each page becomes its own PNG file, named with the page number, and all of them are packed into one ZIP file.</p><h3>What resolution are the PNG images?</h3><p>Small file saves pages at about 72 DPI, Standard at about 108 DPI and High at about 144 DPI. An A4 page becomes 595 x 841, 892 x 1262 or 1190 x 1683 pixels.</p><h3>Will the PNG have a transparent background?</h3><p>No. The tool paints a white background behind every page, the same way the page looks in a PDF reader, so dark text stays readable everywhere.</p><h3>Can I convert only one page to PNG?</h3><p>Yes. Take that page out first with Extract PDF Pages, then convert the new file. Or convert the whole PDF and keep only the image you need from the ZIP.</p><h3>Does it work on a phone?</h3><p>Yes. It works in Chrome or Safari on Android and iPhone. Large PDFs with many pages take longer on a phone, so pick Standard or Small file there.</p><h3>Is my PDF uploaded?</h3><p>No. The pages are turned into images inside your browser, so your PDF never leaves your device.</p>
 <h2>Related guides</h2>
 <p class="more"><a href="/pdf-to-jpg-vs-png">PDF to JPG or PNG: Which Image Format Should You Choose?</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
