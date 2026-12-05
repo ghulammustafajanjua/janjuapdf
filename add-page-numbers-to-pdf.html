@@ -82,6 +82,70 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I start from a number other than 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type any whole number in the Start from number box, for example 21 when the PDF continues a document that ended on page 20. You can also start from 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can the numbers go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bottom center, bottom right, bottom left or top center. The same position is used on every page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I skip the number on the cover page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool numbers every page in the file. Split off the cover page, number the other pages starting from 2, then merge the cover back in front. Our guide on adding page numbers shows each step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with landscape and rotated pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In my test, portrait, landscape and rotated pages in one PDF all got an upright number in the chosen position."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add \"Page 1 of 10\" instead of just the number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not at the moment. The tool adds the plain number only, which is what most schools and offices ask for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on scanned PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The number is printed on top of each page, so it works on scans and photos too. If a scan has text right at the bottom edge, try another position."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The numbers are added inside your browser, so your PDF never leaves your device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
@@ -109,13 +173,26 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use Add Page Numbers to PDF</h2>
-<ol><li>Choose the PDF file.</li><li>Pick where the number goes (bottom center, bottom right, bottom left or top center) and the number to start from.</li><li>Press Run and download your numbered PDF.</li></ol>
+<ol><li>Click the box above and choose your PDF, or drag it onto the box.</li><li>Pick where the number goes: bottom center, bottom right, bottom left or top center.</li><li>Type the number to start from. For most documents this is 1.</li><li>Press the <b>Add Page Numbers</b> button and download your new file. It has the same name as your PDF with <code>-numbered</code> at the end.</li></ol>
 <h2>When to use Add Page Numbers</h2>
 <p>Page numbers make long documents easier to read, discuss and check. Teachers often ask for numbered assignments, offices like numbered application packs, and in a meeting it is much easier to say "look at page 7" than to describe where something is.</p><p>Numbers also help when a document is printed. If the pages get mixed up, anyone can put them back in the right order.</p>
+<h2>What the page numbers look like</h2>
+<ul><li>A plain number such as <b>7</b>, in a clean font at 11 points, in dark grey. This is the normal size for page numbers in reports.</li><li>Bottom positions sit about 8 mm above the bottom edge. Top center sits about 10 mm below the top edge.</li><li>Bottom left and bottom right stay about 13 mm (half an inch) away from the side, so the number is not cut off when you print.</li><li>Every page gets a number, and the numbers go up by one on each page.</li></ul>
+<h2>My test: mixed and rotated pages</h2>
+<p>On 5 December 2026 I tested the tool in Chrome with a 6-page PDF that mixed different kinds of pages: A4 portrait, A4 landscape, and pages turned by 90, 180 and 270 degrees, like pages from a scanner that were rotated before saving. I tried all four positions and the start numbers 1, 0 and -2, then opened every result and checked each page.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:480px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">What I checked</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Result</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Portrait and landscape pages</td><td style="padding:8px;border-bottom:1px solid #eee">Number in the chosen position on every page</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Pages rotated by 90, 180 or 270 degrees</td><td style="padding:8px;border-bottom:1px solid #eee">Number upright and in the same position as on the other pages</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Start from 0</td><td style="padding:8px;border-bottom:1px solid #eee">Pages numbered 0, 1, 2 and so on</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Start number box left empty</td><td style="padding:8px;border-bottom:1px solid #eee">Numbering starts from 1</td></tr>
+</tbody></table></div>
+<p>To be honest: the first run of this test showed two problems. On rotated pages the number was placed sideways on the edge, and a start number of 0 was changed to 1. I fixed both the same day and ran the test again, and the table above shows the results after the fix.</p>
 <h2>Tips for the best result</h2>
-<ul><li>Add page numbers as the last step, after you have merged, deleted or reordered pages.</li><li>Bottom center is the most common position for reports and assignments.</li><li>If your document has a cover page, use the start number so the numbering matches your table of contents.</li><li>Open the result and check that the numbers do not cover any text near the bottom of the page.</li></ul>
+<ul><li>Add page numbers as the last step, after you have <a href="/merge-pdf">merged</a>, <a href="/delete-pdf-pages">deleted</a> or <a href="/reorder-pdf-pages">reordered</a> pages. If you change the pages afterwards, the numbers will be out of order.</li><li>Bottom center is the most common position for reports and assignments.</li><li>If your document has a cover page, use the start number so the numbering matches your table of contents.</li><li>Open the result and check that the numbers do not cover any text near the bottom of the page. If they do, choose top center.</li><li>If the PDF asks for a password, remove it first with <a href="/unlock-pdf">Unlock PDF</a> (you need to know the password).</li><li>Keep your original file. The numbers become part of the page and cannot be removed again with this tool.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>Can I start from a number other than 1?</h3><p>Yes. Set the start number in the options box.</p><h3>Where can the numbers go?</h3><p>Bottom center, bottom right, bottom left or top center.</p><h3>Is my document uploaded?</h3><p>No. Numbers are added inside your browser.</p>
+<h3>Can I start from a number other than 1?</h3><p>Yes. Type any whole number in the Start from number box, for example 21 when the PDF continues a document that ended on page 20. You can also start from 0.</p><h3>Where can the numbers go?</h3><p>Bottom center, bottom right, bottom left or top center. The same position is used on every page.</p><h3>Can I skip the number on the cover page?</h3><p>The tool numbers every page in the file. Split off the cover page, number the other pages starting from 2, then merge the cover back in front. Our guide on adding page numbers shows each step.</p><h3>Does it work with landscape and rotated pages?</h3><p>Yes. In my test, portrait, landscape and rotated pages in one PDF all got an upright number in the chosen position.</p><h3>Can I add "Page 1 of 10" instead of just the number?</h3><p>Not at the moment. The tool adds the plain number only, which is what most schools and offices ask for.</p><h3>Does it work on scanned PDFs?</h3><p>Yes. The number is printed on top of each page, so it works on scans and photos too. If a scan has text right at the bottom edge, try another position.</p><h3>Is my document uploaded?</h3><p>No. The numbers are added inside your browser, so your PDF never leaves your device.</p>
 <h2>Related guides</h2>
 <p class="more"><a href="/how-to-add-page-numbers-to-pdf">How to Add Page Numbers to a PDF (Free, Any Start Number)</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
@@ -382,12 +459,16 @@ async watermark(){
 },
 async numbers(){
   const f=files[0];const doc=await PDFDocument.load(await buf(f));
-  const font=await doc.embedFont(StandardFonts.Helvetica);const start=parseInt(opt('start'))||1;const pos=opt('pos');
+  const font=await doc.embedFont(StandardFonts.Helvetica);const sn=parseInt(opt('start'),10);const start=Number.isNaN(sn)?1:sn;const pos=opt('pos');
   doc.getPages().forEach((p,i)=>{
-    const {width,height}=p.getSize();const t=String(start+i);const tw=font.widthOfTextAtSize(t,11);
-    let x=(width-tw)/2,y=24;
-    if(pos==='br')x=width-tw-36;if(pos==='bl')x=36;if(pos==='tc')y=height-30;
-    p.drawText(t,{x,y,size:11,font,color:rgb(0.15,0.15,0.15)});
+    const {width:W,height:H}=p.getSize();const r=((p.getRotation().angle%360)+360)%360;
+    const vw=(r===90||r===270)?H:W,vh=(r===90||r===270)?W:H;
+    const t=String(start+i);const tw=font.widthOfTextAtSize(t,11);
+    let vx=(vw-tw)/2,vy=24;
+    if(pos==='br')vx=vw-tw-36;if(pos==='bl')vx=36;if(pos==='tc')vy=vh-30;
+    // turn the position on the page as it is shown into the page's own coordinates, so rotated pages get the number in the right place and upright
+    let x=vx,y=vy;if(r===90){x=W-vy;y=vx;}else if(r===180){x=W-vx;y=H-vy;}else if(r===270){x=vy;y=H-vx;}
+    p.drawText(t,{x,y,size:11,font,color:rgb(0.15,0.15,0.15),rotate:degrees(r)});
   });
   dl(await doc.save(),baseName(f)+'-numbered.pdf',PDF);
 },

@@ -422,12 +422,16 @@ async watermark(){
 },
 async numbers(){
   const f=files[0];const doc=await PDFDocument.load(await buf(f));
-  const font=await doc.embedFont(StandardFonts.Helvetica);const start=parseInt(opt('start'))||1;const pos=opt('pos');
+  const font=await doc.embedFont(StandardFonts.Helvetica);const sn=parseInt(opt('start'),10);const start=Number.isNaN(sn)?1:sn;const pos=opt('pos');
   doc.getPages().forEach((p,i)=>{
-    const {width,height}=p.getSize();const t=String(start+i);const tw=font.widthOfTextAtSize(t,11);
-    let x=(width-tw)/2,y=24;
-    if(pos==='br')x=width-tw-36;if(pos==='bl')x=36;if(pos==='tc')y=height-30;
-    p.drawText(t,{x,y,size:11,font,color:rgb(0.15,0.15,0.15)});
+    const {width:W,height:H}=p.getSize();const r=((p.getRotation().angle%360)+360)%360;
+    const vw=(r===90||r===270)?H:W,vh=(r===90||r===270)?W:H;
+    const t=String(start+i);const tw=font.widthOfTextAtSize(t,11);
+    let vx=(vw-tw)/2,vy=24;
+    if(pos==='br')vx=vw-tw-36;if(pos==='bl')vx=36;if(pos==='tc')vy=vh-30;
+    // turn the position on the page as it is shown into the page's own coordinates, so rotated pages get the number in the right place and upright
+    let x=vx,y=vy;if(r===90){x=W-vy;y=vx;}else if(r===180){x=W-vx;y=H-vy;}else if(r===270){x=vy;y=H-vx;}
+    p.drawText(t,{x,y,size:11,font,color:rgb(0.15,0.15,0.15),rotate:degrees(r)});
   });
   dl(await doc.save(),baseName(f)+'-numbered.pdf',PDF);
 },
