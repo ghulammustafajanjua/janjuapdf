@@ -364,8 +364,9 @@ function parseRange(str,n){
     const m=p.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     if(!m)throw new Error('Invalid page range: "'+p+'"');
     let a=+m[1],b=m[2]?+m[2]:a;
-    if(a<1||b<a||b>n)throw new Error('Page range '+p+' is outside 1-'+n);
-    for(let i=a;i<=b;i++)out.push(i-1);
+    if(a<1||b<1||a>n||b>n)throw new Error('Page range '+p+' is outside 1-'+n+'. This PDF has '+n+' page'+(n>1?'s':'')+'.');
+    // a backward range such as 5-3 means pages 5, 4, 3
+    if(a<=b){for(let i=a;i<=b;i++)out.push(i-1);}else{for(let i=a;i>=b;i--)out.push(i-1);}
   }
   if(!out.length)throw new Error('Please enter a page range.');
   return out;
@@ -544,9 +545,15 @@ async reorder(){
   let idx;
   if(opt('mode')==='reverse'){idx=[];for(let i=n-1;i>=0;i--)idx.push(i);}
   else idx=parseRange(opt('range'),n);
+  // a page typed twice is almost always a typing mistake
+  const seen=new Set();for(const i of idx){if(seen.has(i))throw new Error('Page '+(i+1)+' is in your list twice. Type each page only once.');seen.add(i);}
+  // pages that were not typed are kept at the end in their normal order, so no page is lost
+  const rest=[];for(let i=0;i<n;i++)if(!seen.has(i))rest.push(i);
+  idx=idx.concat(rest);
   const out=await PDFDocument.create();
   (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
-  dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  const a=dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  if(rest.length){const p=document.createElement('p');p.textContent='You did not type page'+(rest.length>1?'s ':' ')+rest.map(i=>i+1).join(', ')+', so '+(rest.length>1?'they were':'it was')+' kept at the end in the normal order. All '+n+' pages are in the new file.';$('res').insertBefore(p,a);}
 },
 async pdf2text(){
   if(!window.pdfjsLib)throw new Error('PDF engine could not load. Check your internet and refresh.');

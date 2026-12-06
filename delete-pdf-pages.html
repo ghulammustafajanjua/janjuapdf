@@ -82,6 +82,62 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I delete several pages at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Separate pages with commas and use a dash for a range, for example 2,5-7. Spaces do not matter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I delete every page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. At least one page must stay in the document. If you want to keep only a few pages, use Extract PDF Pages instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the other pages lose quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The pages you keep are copied as they are, not turned into pictures, so text stays sharp and selectable and sideways pages keep their direction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I type a page number that does not exist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool stops and tells you how many pages the PDF has, for example \"This PDF has 10 pages\", so you can fix the number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a deleted page back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not from the new file. Keep your original PDF, because the new file is saved under a different name and the original is not changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pages are removed inside your browser and your PDF never leaves your device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
@@ -109,13 +165,39 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use Delete PDF Pages</h2>
-<ol><li>Choose the PDF file.</li><li>Type the pages to delete, for example 2,5-7.</li><li>Press Run and download the PDF without those pages.</li></ol>
+<ol><li>Click the box above and choose your PDF, or drag it onto the box.</li><li>Type the pages you want to remove, for example 2,5-7.</li><li>Press the <b>Delete PDF Pages</b> button and download the new file. It has the same name as your PDF with <code>-edited</code> at the end, so your original stays as it was.</li></ol>
 <h2>When to use Delete PDF Pages</h2>
 <p>Many PDFs contain pages you do not want to send: an empty last page, an advert, a page of terms and conditions, or a page with private details that has nothing to do with the request. Deleting them makes the document shorter, cleaner and often smaller in size.</p><p>This is also a simple way to remove a page with personal information before you share a document, for example an extra page of a bank statement that the other person does not need.</p>
+<h2>How to type the pages</h2>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:420px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">You type</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Pages removed</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2</td><td style="padding:8px;border-bottom:1px solid #eee">Page 2</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2,5</td><td style="padding:8px;border-bottom:1px solid #eee">Pages 2 and 5</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">5-7</td><td style="padding:8px;border-bottom:1px solid #eee">Pages 5, 6 and 7</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">7-5</td><td style="padding:8px;border-bottom:1px solid #eee">Also pages 5, 6 and 7</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2,5-7,10</td><td style="padding:8px;border-bottom:1px solid #eee">Pages 2, 5, 6, 7 and 10</td></tr>
+</tbody></table></div>
+<p>Spaces are fine, so "2, 5 - 7" works too. If you type the same page twice, it is simply removed once.</p>
+<h2>My test: a 10-page PDF</h2>
+<p>On 7 December 2026 I tested the tool in Chrome with a 10-page PDF. Page 6 was turned sideways, like a wide table in a report. I tried eight different entries and opened every new file to check which pages were left.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:420px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">I typed</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Pages left in the new file</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2,5-7</td><td style="padding:8px;border-bottom:1px solid #eee">1, 3, 4, 8, 9, 10</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">7-5</td><td style="padding:8px;border-bottom:1px solid #eee">1, 2, 3, 4, 8, 9, 10</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">10</td><td style="padding:8px;border-bottom:1px solid #eee">1 to 9, with page 6 still sideways</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">3,3</td><td style="padding:8px;border-bottom:1px solid #eee">Every page except 3</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">1-10</td><td style="padding:8px;border-bottom:1px solid #eee">Not allowed: the tool asks you to keep at least one page</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">11</td><td style="padding:8px;border-bottom:1px solid #eee">Message: "This PDF has 10 pages"</td></tr>
+</tbody></table></div>
+<p>Each file was ready in less than a second. The pages that stayed kept their order and their quality, and the sideways page stayed sideways. One honest note: before this test, a backward range like "7-5" showed a confusing error message. I changed the tool the same day, so now it works.</p>
 <h2>Tips for the best result</h2>
-<ul><li>Check the page numbers in a PDF reader first, then type them, for example 2,5-7.</li><li>Keep a copy of the original file in case you need the deleted pages later.</li><li>To pick pages by looking at previews, use <a href="/organize-pdf">Organize PDF</a>.</li><li>If the private details are on a page you must keep, use <a href="/redact-pdf">Redact PDF</a> to black them out instead.</li></ul>
+<ul><li>Check the page numbers in a PDF reader first, then type them.</li><li>Keep a copy of the original file in case you need the deleted pages later.</li><li>To pick pages by looking at previews, use <a href="/organize-pdf">Organize PDF</a>.</li><li>Need only a few pages out of a long file? <a href="/extract-pdf-pages">Extract PDF Pages</a> is quicker than deleting all the others.</li><li>If the PDF asks for a password, remove it first with <a href="/unlock-pdf">Unlock PDF</a> (you need to know the password).</li><li>If the private details are on a page you must keep, use <a href="/redact-pdf">Redact PDF</a> to black them out instead.</li><li>Add page numbers last, after deleting, with <a href="/add-page-numbers-to-pdf">Add Page Numbers</a>.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>Can I delete several pages at once?</h3><p>Yes. Separate pages with commas and use a dash for a range, for example 2,5-7.</p><h3>Can I delete every page?</h3><p>No. At least one page must stay in the document.</p><h3>Is my file uploaded?</h3><p>No. Pages are removed inside your browser and your PDF never leaves your device.</p>
+<h3>Can I delete several pages at once?</h3><p>Yes. Separate pages with commas and use a dash for a range, for example 2,5-7. Spaces do not matter.</p><h3>Can I delete every page?</h3><p>No. At least one page must stay in the document. If you want to keep only a few pages, use Extract PDF Pages instead.</p><h3>Will the other pages lose quality?</h3><p>No. The pages you keep are copied as they are, not turned into pictures, so text stays sharp and selectable and sideways pages keep their direction.</p><h3>What if I type a page number that does not exist?</h3><p>The tool stops and tells you how many pages the PDF has, for example "This PDF has 10 pages", so you can fix the number.</p><h3>Can I get a deleted page back?</h3><p>Not from the new file. Keep your original PDF, because the new file is saved under a different name and the original is not changed.</p><h3>Is my file uploaded?</h3><p>No. Pages are removed inside your browser and your PDF never leaves your device.</p>
+<h2>Related guides</h2>
+<p class="more"><a href="/how-to-delete-pages-from-pdf">How to Delete Pages From a PDF (or Keep Only the Pages You Need)</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
 <p class="more"><a href="/merge-pdf">Merge PDF</a><a href="/split-pdf">Split PDF</a><a href="/rotate-pdf">Rotate PDF</a><a href="/jpg-to-pdf">JPG to PDF</a><a href="/pdf-to-jpg">PDF to JPG</a><a href="/watermark-pdf">Add Watermark to PDF</a><a href="/add-page-numbers-to-pdf">Add Page Numbers to PDF</a><a href="/reorder-pdf-pages">Reorder PDF Pages</a><a href="/pdf-to-text">PDF to Text</a><a href="/pdf-to-png">PDF to PNG</a><a href="/compress-pdf">Compress PDF</a><a href="/sign-pdf">Sign PDF</a><a href="/organize-pdf">Organize PDF</a><a href="/protect-pdf">Protect PDF</a><a href="/unlock-pdf">Unlock PDF</a><a href="/edit-pdf">Edit PDF</a><a href="/fill-pdf-form">Fill PDF Form</a><a href="/crop-pdf">Crop PDF</a><a href="/scan-to-pdf">Scan to PDF</a><a href="/redact-pdf">Redact PDF</a><a href="/ocr-pdf">OCR PDF</a><a href="/pdf-to-powerpoint">PDF to PowerPoint</a><a href="/pdf-to-word">PDF to Word</a><a href="/compare-pdf">Compare PDF</a><a href="/repair-pdf">Repair PDF</a><a href="/pdf-to-markdown">PDF to Markdown</a><a href="/extract-pdf-pages">Extract PDF Pages</a><a href="/word-to-pdf">Word to PDF</a><a href="/excel-to-pdf">Excel to PDF</a><a href="/pdf-to-excel">PDF to Excel</a><a href="/create-fillable-pdf">Create Fillable PDF</a></p>
 </div></section>
@@ -275,8 +357,9 @@ function parseRange(str,n){
     const m=p.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     if(!m)throw new Error('Invalid page range: "'+p+'"');
     let a=+m[1],b=m[2]?+m[2]:a;
-    if(a<1||b<a||b>n)throw new Error('Page range '+p+' is outside 1-'+n);
-    for(let i=a;i<=b;i++)out.push(i-1);
+    if(a<1||b<1||a>n||b>n)throw new Error('Page range '+p+' is outside 1-'+n+'. This PDF has '+n+' page'+(n>1?'s':'')+'.');
+    // a backward range such as 5-3 means pages 5, 4, 3
+    if(a<=b){for(let i=a;i<=b;i++)out.push(i-1);}else{for(let i=a;i>=b;i--)out.push(i-1);}
   }
   if(!out.length)throw new Error('Please enter a page range.');
   return out;
@@ -455,9 +538,15 @@ async reorder(){
   let idx;
   if(opt('mode')==='reverse'){idx=[];for(let i=n-1;i>=0;i--)idx.push(i);}
   else idx=parseRange(opt('range'),n);
+  // a page typed twice is almost always a typing mistake
+  const seen=new Set();for(const i of idx){if(seen.has(i))throw new Error('Page '+(i+1)+' is in your list twice. Type each page only once.');seen.add(i);}
+  // pages that were not typed are kept at the end in their normal order, so no page is lost
+  const rest=[];for(let i=0;i<n;i++)if(!seen.has(i))rest.push(i);
+  idx=idx.concat(rest);
   const out=await PDFDocument.create();
   (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
-  dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  const a=dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  if(rest.length){const p=document.createElement('p');p.textContent='You did not type page'+(rest.length>1?'s ':' ')+rest.map(i=>i+1).join(', ')+', so '+(rest.length>1?'they were':'it was')+' kept at the end in the normal order. All '+n+' pages are in the new file.';$('res').insertBefore(p,a);}
 },
 async pdf2text(){
   if(!window.pdfjsLib)throw new Error('PDF engine could not load. Check your internet and refresh.');

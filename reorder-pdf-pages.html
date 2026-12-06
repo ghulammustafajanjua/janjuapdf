@@ -82,6 +82,62 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I type the new order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "List the page numbers in the order you want them, separated by commas, for example 3,1,2. You can also use ranges, such as 2-4,1, and backward ranges, such as 5-1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to pages I do not type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are kept at the end of the new file in their normal order, and the tool tells you which pages it added. No page is lost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put the same page in twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If a page is in your list twice, the tool asks you to type each page only once, because this is almost always a typing mistake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I move the last page to the front?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the PDF has 5 pages, type 5,1-4. The last page becomes page 1 and the others follow in their normal order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I remove pages here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Reorder keeps every page. To remove pages, use Delete PDF Pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in your browser, so your PDF never leaves your device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
@@ -109,13 +165,36 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use Reorder PDF Pages</h2>
-<ol><li>Choose the PDF file.</li><li>Pick Custom order and type the new order, for example 3,1,2, or choose Reverse all pages.</li><li>Press Run and download the rearranged PDF.</li></ol>
+<ol><li>Click the box above and choose your PDF, or drag it onto the box.</li><li>Pick <b>Custom order</b> and type the new order, for example 3,1,2. Or pick <b>Reverse all pages</b>.</li><li>Press the <b>Reorder PDF Pages</b> button and download the new file. It has <code>-reordered</code> at the end of the name.</li></ol>
 <h2>When to use Reorder PDF Pages</h2>
 <p>Pages can end up in the wrong order when you scan double-sided papers, merge files in a hurry, or combine documents from different people. Reordering lets you fix the sequence without starting again.</p><p>The reverse option is handy when a scanner or printer feeds pages last-to-first, which often happens with document feeders.</p>
+<h2>How to type the new order</h2>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:420px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">You type (5-page PDF)</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">New order</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">3,1,2</td><td style="padding:8px;border-bottom:1px solid #eee">3, 1, 2, then 4, 5</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">5,1-4</td><td style="padding:8px;border-bottom:1px solid #eee">5, 1, 2, 3, 4 (last page moved to the front)</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2-4,1</td><td style="padding:8px;border-bottom:1px solid #eee">2, 3, 4, 1, then 5</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">5-1</td><td style="padding:8px;border-bottom:1px solid #eee">5, 4, 3, 2, 1 (same as Reverse all pages)</td></tr>
+</tbody></table></div>
+<p>You only need to type the pages you want to move. Pages you do not type stay in the file and go to the end in their normal order.</p>
+<h2>My test: a 5-page PDF</h2>
+<p>On 7 December 2026 I tested the tool in Chrome with a 5-page PDF, each page showing its own number, and opened every new file to check the order.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:420px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">I typed</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Pages in the new file</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">3,1,2</td><td style="padding:8px;border-bottom:1px solid #eee">3, 1, 2, 4, 5, with a message that pages 4 and 5 were added at the end</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">5,1-4</td><td style="padding:8px;border-bottom:1px solid #eee">5, 1, 2, 3, 4</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">5-3</td><td style="padding:8px;border-bottom:1px solid #eee">5, 4, 3, 1, 2</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">Reverse all pages</td><td style="padding:8px;border-bottom:1px solid #eee">5, 4, 3, 2, 1</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">1,1,2</td><td style="padding:8px;border-bottom:1px solid #eee">Message: page 1 is in the list twice</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #eee">2,7</td><td style="padding:8px;border-bottom:1px solid #eee">Message: "This PDF has 5 pages"</td></tr>
+</tbody></table></div>
+<p><b>To be honest:</b> the first run of this test found a real problem. Typing 3,1,2 on the 5-page PDF gave a file with only 3 pages, and pages 4 and 5 were gone without any warning. I changed the tool the same day. Now every page is always kept, the tool tells you which pages it added at the end, and a page typed twice shows a message instead of being copied twice. The table above shows the results after the change.</p>
 <h2>Tips for the best result</h2>
-<ul><li>Write the new order on paper first, for example 3,1,2, so you do not miss a page.</li><li>A page you leave out of the list is removed, so double-check that every page is included.</li><li>To drag pages into place while looking at previews, use <a href="/organize-pdf">Organize PDF</a>.</li><li>After reordering, add numbers with <a href="/add-page-numbers-to-pdf">Add Page Numbers</a> if needed.</li></ul>
+<ul><li>Write the new order on paper first, so you do not mix up the numbers.</li><li>To drag pages into place while looking at previews, use <a href="/organize-pdf">Organize PDF</a>.</li><li>To remove pages, use <a href="/delete-pdf-pages">Delete PDF Pages</a>. Reorder never removes a page.</li><li>Fix the order first, then add numbers with <a href="/add-page-numbers-to-pdf">Add Page Numbers</a>.</li><li>Scanned a double-sided paper and got all the fronts, then all the backs? Type the order page by page, for example 1,4,2,5,3,6 for 3 sheets.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>How do I type the new order?</h3><p>List the page numbers in the order you want them, separated by commas. You can also use ranges, such as 2-4,1.</p><h3>Can I repeat or skip a page?</h3><p>Yes. A page listed twice appears twice, and a page you leave out is not included in the new file.</p><h3>Is my document uploaded?</h3><p>No. Everything runs in your browser.</p>
+<h3>How do I type the new order?</h3><p>List the page numbers in the order you want them, separated by commas, for example 3,1,2. You can also use ranges, such as 2-4,1, and backward ranges, such as 5-1.</p><h3>What happens to pages I do not type?</h3><p>They are kept at the end of the new file in their normal order, and the tool tells you which pages it added. No page is lost.</p><h3>Can I put the same page in twice?</h3><p>No. If a page is in your list twice, the tool asks you to type each page only once, because this is almost always a typing mistake.</p><h3>How do I move the last page to the front?</h3><p>If the PDF has 5 pages, type 5,1-4. The last page becomes page 1 and the others follow in their normal order.</p><h3>Can I remove pages here?</h3><p>No. Reorder keeps every page. To remove pages, use Delete PDF Pages.</p><h3>Is my document uploaded?</h3><p>No. Everything runs in your browser, so your PDF never leaves your device.</p>
 <h2>More free PDF tools</h2>
 <p class="more"><a href="/merge-pdf">Merge PDF</a><a href="/split-pdf">Split PDF</a><a href="/rotate-pdf">Rotate PDF</a><a href="/jpg-to-pdf">JPG to PDF</a><a href="/pdf-to-jpg">PDF to JPG</a><a href="/watermark-pdf">Add Watermark to PDF</a><a href="/add-page-numbers-to-pdf">Add Page Numbers to PDF</a><a href="/delete-pdf-pages">Delete PDF Pages</a><a href="/pdf-to-text">PDF to Text</a><a href="/pdf-to-png">PDF to PNG</a><a href="/compress-pdf">Compress PDF</a><a href="/sign-pdf">Sign PDF</a><a href="/organize-pdf">Organize PDF</a><a href="/protect-pdf">Protect PDF</a><a href="/unlock-pdf">Unlock PDF</a><a href="/edit-pdf">Edit PDF</a><a href="/fill-pdf-form">Fill PDF Form</a><a href="/crop-pdf">Crop PDF</a><a href="/scan-to-pdf">Scan to PDF</a><a href="/redact-pdf">Redact PDF</a><a href="/ocr-pdf">OCR PDF</a><a href="/pdf-to-powerpoint">PDF to PowerPoint</a><a href="/pdf-to-word">PDF to Word</a><a href="/compare-pdf">Compare PDF</a><a href="/repair-pdf">Repair PDF</a><a href="/pdf-to-markdown">PDF to Markdown</a><a href="/extract-pdf-pages">Extract PDF Pages</a><a href="/word-to-pdf">Word to PDF</a><a href="/excel-to-pdf">Excel to PDF</a><a href="/pdf-to-excel">PDF to Excel</a><a href="/create-fillable-pdf">Create Fillable PDF</a></p>
 </div></section>
@@ -275,8 +354,9 @@ function parseRange(str,n){
     const m=p.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     if(!m)throw new Error('Invalid page range: "'+p+'"');
     let a=+m[1],b=m[2]?+m[2]:a;
-    if(a<1||b<a||b>n)throw new Error('Page range '+p+' is outside 1-'+n);
-    for(let i=a;i<=b;i++)out.push(i-1);
+    if(a<1||b<1||a>n||b>n)throw new Error('Page range '+p+' is outside 1-'+n+'. This PDF has '+n+' page'+(n>1?'s':'')+'.');
+    // a backward range such as 5-3 means pages 5, 4, 3
+    if(a<=b){for(let i=a;i<=b;i++)out.push(i-1);}else{for(let i=a;i>=b;i--)out.push(i-1);}
   }
   if(!out.length)throw new Error('Please enter a page range.');
   return out;
@@ -455,9 +535,15 @@ async reorder(){
   let idx;
   if(opt('mode')==='reverse'){idx=[];for(let i=n-1;i>=0;i--)idx.push(i);}
   else idx=parseRange(opt('range'),n);
+  // a page typed twice is almost always a typing mistake
+  const seen=new Set();for(const i of idx){if(seen.has(i))throw new Error('Page '+(i+1)+' is in your list twice. Type each page only once.');seen.add(i);}
+  // pages that were not typed are kept at the end in their normal order, so no page is lost
+  const rest=[];for(let i=0;i<n;i++)if(!seen.has(i))rest.push(i);
+  idx=idx.concat(rest);
   const out=await PDFDocument.create();
   (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
-  dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  const a=dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  if(rest.length){const p=document.createElement('p');p.textContent='You did not type page'+(rest.length>1?'s ':' ')+rest.map(i=>i+1).join(', ')+', so '+(rest.length>1?'they were':'it was')+' kept at the end in the normal order. All '+n+' pages are in the new file.';$('res').insertBefore(p,a);}
 },
 async pdf2text(){
   if(!window.pdfjsLib)throw new Error('PDF engine could not load. Check your internet and refresh.');

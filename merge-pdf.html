@@ -109,13 +109,13 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 
 <section class="seo"><div class="wrap">
 <h2>How to use Merge PDF</h2>
-<ol><li>Click the box and choose two or more PDF files, or drag them in.</li><li>Use the up and down arrows to put the files in the order you want.</li><li>Press Run, then download your merged PDF.</li></ol>
+<ol><li>Click the box and choose two or more PDF files, or drag them in.</li><li>Use the up and down arrows to put the files in the order you want.</li><li>Press the <b>Merge PDF</b> button, then download your merged PDF.</li></ol>
 <h2>When to use Merge PDF</h2>
 <p>Merging is useful whenever a website or an office asks for <b>one file</b> but your documents are in several pieces. A job application might need your CV, certificates and reference letters together. A visa or admission portal often has a single upload box for "supporting documents". An accountant may want all monthly invoices in one PDF instead of twelve separate emails.</p><p>Putting everything into one file also makes it easier for the person receiving it. They open one document and read it from start to finish, in the order you chose, instead of guessing which attachment comes first.</p>
 <h2>Tips for the best result</h2>
 <ul><li>Put the most important document first, for example your CV before your certificates.</li><li>If one of the files is locked with a password, remove it first with <a href="/unlock-pdf">Unlock PDF</a>, otherwise it cannot be merged.</li><li>If the merged file is too big for an upload form, run it through <a href="/compress-pdf">Compress PDF</a> afterwards.</li><li>Photos of documents need to become PDFs first. Use <a href="/jpg-to-pdf">JPG to PDF</a> or <a href="/scan-to-pdf">Scan to PDF</a>, then merge.</li><li>To put photos and PDF files together in one step, use <a href="/combine-files-to-pdf">Combine Files to PDF</a>.</li></ul>
 <h2>Frequently asked questions</h2>
-<h3>Is it free to merge PDF files?</h3><p>Yes. JanjuaPDF is free, with no signup and no limit that we enforce.</p><h3>Are my files uploaded anywhere?</h3><p>No. Merging happens inside your own browser, so your PDFs never leave your device.</p><h3>Can I change the order of the files?</h3><p>Yes. Use the arrow buttons next to each file before you press Run.</p>
+<h3>Is it free to merge PDF files?</h3><p>Yes. JanjuaPDF is free, with no signup and no limit that we enforce.</p><h3>Are my files uploaded anywhere?</h3><p>No. Merging happens inside your own browser, so your PDFs never leave your device.</p><h3>Can I change the order of the files?</h3><p>Yes. Use the arrow buttons next to each file before you press <b>Merge PDF</b>.</p>
 <h2>Related guides</h2>
 <p class="more"><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One (Free and Private)</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
@@ -277,8 +277,9 @@ function parseRange(str,n){
     const m=p.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
     if(!m)throw new Error('Invalid page range: "'+p+'"');
     let a=+m[1],b=m[2]?+m[2]:a;
-    if(a<1||b<a||b>n)throw new Error('Page range '+p+' is outside 1-'+n);
-    for(let i=a;i<=b;i++)out.push(i-1);
+    if(a<1||b<1||a>n||b>n)throw new Error('Page range '+p+' is outside 1-'+n+'. This PDF has '+n+' page'+(n>1?'s':'')+'.');
+    // a backward range such as 5-3 means pages 5, 4, 3
+    if(a<=b){for(let i=a;i<=b;i++)out.push(i-1);}else{for(let i=a;i>=b;i--)out.push(i-1);}
   }
   if(!out.length)throw new Error('Please enter a page range.');
   return out;
@@ -457,9 +458,15 @@ async reorder(){
   let idx;
   if(opt('mode')==='reverse'){idx=[];for(let i=n-1;i>=0;i--)idx.push(i);}
   else idx=parseRange(opt('range'),n);
+  // a page typed twice is almost always a typing mistake
+  const seen=new Set();for(const i of idx){if(seen.has(i))throw new Error('Page '+(i+1)+' is in your list twice. Type each page only once.');seen.add(i);}
+  // pages that were not typed are kept at the end in their normal order, so no page is lost
+  const rest=[];for(let i=0;i<n;i++)if(!seen.has(i))rest.push(i);
+  idx=idx.concat(rest);
   const out=await PDFDocument.create();
   (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
-  dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  const a=dl(await out.save(),baseName(f)+'-reordered.pdf',PDF);
+  if(rest.length){const p=document.createElement('p');p.textContent='You did not type page'+(rest.length>1?'s ':' ')+rest.map(i=>i+1).join(', ')+', so '+(rest.length>1?'they were':'it was')+' kept at the end in the normal order. All '+n+' pages are in the new file.';$('res').insertBefore(p,a);}
 },
 async pdf2text(){
   if(!window.pdfjsLib)throw new Error('PDF engine could not load. Check your internet and refresh.');
