@@ -106,6 +106,62 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free to edit a PDF here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Editing is free, needs no account and adds no watermark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens in your browser, so your document stays on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My PDF is a form with boxes. Is there an easier way?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If the form has real fillable boxes, use Fill PDF Form to type straight into them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the existing text in the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Cover the old text with a white-out box, then add your new text on top. To the reader it looks like the text was changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a white-out box delete the text underneath?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only covers it, and the original text can still be copied from the file. To remove private information for good, use Redact PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type in Urdu, Arabic or Hindi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Text in other scripts is added as a sharp image of your text, so it looks right on every device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

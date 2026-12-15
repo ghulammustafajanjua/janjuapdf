@@ -82,6 +82,38 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it rotate all pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, every page of the PDF is rotated by the amount you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the quality change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the page rotation setting changes. Text and images are not recompressed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe for private documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your file is processed in your browser and is not uploaded."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

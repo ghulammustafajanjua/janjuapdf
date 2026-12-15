@@ -83,6 +83,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free, needs no account and adds no watermark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Word file is made in your browser, so your document stays on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it look exactly like my PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool copies the text so you can edit it quickly. Big text becomes headings and each PDF page starts a new page, but pictures, tables, columns and exact fonts are not copied. For a copy that looks the same, use PDF to PowerPoint or PDF to JPG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "It says no text was found. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your PDF is probably a scan, which is a picture of text. Run it through OCR PDF first, then convert the searchable PDF to Word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open the file in Google Docs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload the .docx file to Google Drive and open it with Google Docs."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

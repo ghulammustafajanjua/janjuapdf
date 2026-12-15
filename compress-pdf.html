@@ -82,6 +82,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Strong and Light?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strong turns every page into a compressed image, which gives the biggest saving, but text can no longer be selected or searched, and links and form fields are lost. Light keeps the text as it is, but usually saves only a little."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which method should I use for a scanned document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strong usually works best. Scans are already pictures, so the file becomes much smaller. If your scan has a hidden searchable text layer, links or form fields, Strong removes them and slightly lowers image sharpness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why was my file not made smaller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some PDFs are already well compressed. If so we tell you instead of giving you a bigger file. Try the other method, or choose Smallest file quality with the Strong method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress a PDF to exactly 100 KB or 200 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a Target size and the tool tries several quality levels and keeps the sharpest version that fits under your limit. Long documents or detailed photos sometimes cannot reach a very small target while staying readable. In that case remove pages you do not need or split the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Compression happens inside your browser."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

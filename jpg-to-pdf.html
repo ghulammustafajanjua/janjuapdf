@@ -82,6 +82,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I put several images in one PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add as many images as you like and each one becomes a page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image types work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG, JPEG, PNG and WebP. iPhone photos chosen from the Photos library in Safari also work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do my photos come out the right way up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool reads the direction your phone saved with each photo, so portrait photos stay portrait."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a photo into a PDF under 50 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add your photo, set Maximum PDF size to Under 50 KB and press the button. The tool tries smaller image sizes until the PDF is under 50 KB, and shows the final size. If it cannot reach the limit, it tells you and gives you the smallest readable version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my pictures uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

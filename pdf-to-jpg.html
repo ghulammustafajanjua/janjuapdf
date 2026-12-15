@@ -82,6 +82,38 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I get one image per page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each PDF page becomes its own JPG, and all images are packed into one ZIP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which quality should I pick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard is good for most uses. Choose High for sharper text, or Small file to save space."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs inside your browser."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

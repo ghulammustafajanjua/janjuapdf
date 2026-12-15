@@ -84,6 +84,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How strong is the protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your PDF is encrypted with AES-256, the strongest standard encryption for PDF files. Use a long password that is hard to guess."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file or password uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The encryption happens in your browser. Your file and your password never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I forget the password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody can recover it, including us. Keep a copy of the original file, or save the password in a safe place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"block copying and editing\" do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "People still need the password to open the file and can print it, but PDF readers that follow the rules will stop them from copying text or editing pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove the password later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Unlock PDF and type the password."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

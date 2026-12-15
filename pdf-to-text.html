@@ -82,6 +82,38 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do I get no text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scanned PDFs are pictures of pages, so they contain no selectable text. This tool reads text that is already inside the PDF and cannot do OCR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the layout kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The text order is kept page by page, but columns and tables may not look exactly like the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The text is extracted in your browser."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

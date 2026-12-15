@@ -82,6 +82,38 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I extract only some pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the range mode and type the pages, for example 1-3,5,8-10. You will get one new PDF with just those pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the ZIP contain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One PDF per page of your original document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Splitting runs in your browser and your file stays on your device."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
