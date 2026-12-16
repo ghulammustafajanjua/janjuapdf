@@ -699,21 +699,32 @@ async function xls2pdfApply(){
   else if(/\.xlsx$/i.test(f.name))sheets=await c4ReadXlsx(await buf(f));
   else throw new Error('Please choose an .xlsx or .csv file. For old .xls files, open them in Excel and save as .xlsx first.');
   sheets=sheets.filter(s=>s.rows.length);if(!sheets.length)throw new Error('No data found in this file.');
-  const hd=$('x2_hd').value==='1',orSel=$('x2_or').value;const content=[];let total=0;let wide=false;
-  sheets.forEach((s,k)=>{let cols=Math.max(...s.rows.map(r=>r.length));
-    const rows=s.rows.map(r=>Array.from({length:cols},(_,j)=>String(r[j]??'')));
+  const hd=$('x2_hd').value==='1',orSel=$('x2_or').value;const content=[];let total=0;
+  const prep=sheets.map(s=>{const n=Math.max(...s.rows.map(r=>r.length));
+    const rows=s.rows.map(r=>Array.from({length:n},(_,j)=>String(r[j]??'')));
     // drop columns that are empty everywhere
-    const keep=[...Array(cols).keys()].filter(j=>rows.some(r=>r[j]!==''));const body=rows.map(r=>keep.map(j=>r[j]));cols=keep.length;if(!cols)return;
-    if(cols>7)wide=true;total+=body.length;
-    const fs=cols<=6?10:cols<=10?9:cols<=14?8:cols<=20?7:6;
-    if(sheets.length>1)content.push({text:s.name,style:'sh',pageBreak:k&&content.length?'before':undefined});
-    content.push({table:{headerRows:hd&&body.length>1?1:0,widths:Array(cols).fill('*'),dontBreakRows:true,
+    const keep=[...Array(n).keys()].filter(j=>rows.some(r=>r[j]!==''));return {name:s.name,body:rows.map(r=>keep.map(j=>r[j])),cols:keep.length};}).filter(p=>p.cols);
+  const orient=orSel==='auto'?(prep.some(p=>p.cols>7)?'landscape':'portrait'):orSel;
+  const W=(orient==='landscape'?842:595)-48,sum=a=>a.reduce((x,y)=>x+y,0);
+  prep.forEach((p,k)=>{const body=p.body,cols=p.cols;total+=body.length;
+    // fixed column widths so every column fits inside the page width
+    let fs=cols<=6?10:cols<=10?9:cols<=14?8:cols<=20?7:6;
+    const idx=[...Array(cols).keys()];
+    const word=idx.map(j=>Math.max(1,...body.map((r,i)=>Math.max(...r[j].split(/\s+/).map(w=>w.length))*(hd&&i===0?1.1:1))));
+    const full=idx.map(j=>Math.max(1,...body.map(r=>Math.min(r[j].length,40))));
+    const need=f=>word.map(c=>c*f*0.6+7);
+    while(fs>5&&sum(need(fs))>W)fs-=0.5;
+    const mn=need(fs);let widths;
+    if(sum(mn)>=W)widths=mn.map(m=>m*W/sum(mn));
+    else{const want=full.map((c,j)=>Math.max(0,c*fs*0.6+7-mn[j])),extra=W-sum(mn),sw=sum(want);widths=mn.map((m,j)=>m+extra*((sw?want[j]/sw:1/cols)+1/cols)/2);}
+    widths=widths.map(w=>Math.max(2,w-6.5));
+    if(prep.length>1)content.push({text:p.name,style:'sh',pageBreak:k&&content.length?'before':undefined});
+    content.push({table:{headerRows:hd&&body.length>1?1:0,widths,dontBreakRows:true,
       body:body.map((r,i)=>r.map(v=>({text:v,fontSize:fs,bold:hd&&i===0,fillColor:hd&&i===0?'#f1f3f5':(i%2?null:'#fbfcfd'),alignment:/^-?[\d.,]+%?$/.test(v)?'right':'left'})))},
       layout:{hLineColor:()=>'#d0d5dd',vLineColor:()=>'#d0d5dd',hLineWidth:()=>0.5,vLineWidth:()=>0.5,paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>2,paddingBottom:()=>2}});
   });
   if(!content.length)throw new Error('No data found in this file.');
   setStatus('Making your PDF...');
-  const orient=orSel==='auto'?(wide?'landscape':'portrait'):orSel;
   const out=await c4PdfMake({pageSize:'A4',pageOrientation:orient,pageMargins:[24,28,24,28],content,styles:{sh:{fontSize:14,bold:true,margin:[0,0,0,8]}},
     footer:(c,n)=>({text:`${c} / ${n}`,alignment:'center',fontSize:8,color:'#98a2b3',margin:[0,8,0,0]}),info:{title:baseName(f)}});
   dl(out,baseName(f)+'.pdf',PDF);

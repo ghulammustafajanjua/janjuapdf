@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel to PDF Without Cut-Off Columns (Free) | JanjuaPDF</title>
+<meta name="description" content="Excel columns spilling onto extra PDF pages? Why it happens, the fix in Excel and Google Sheets, and a free tool I tested with a 33-column sheet.">
+<link rel="canonical" href="https://janjuapdf.com/how-to-convert-excel-to-pdf-without-cutting-off-columns">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JanjuaPDF">
+<meta property="og:title" content="How to Convert Excel to PDF Without Cutting Off Columns">
+<meta property="og:description" content="Excel columns spilling onto extra PDF pages? Why it happens, the fix in Excel and Google Sheets, and a free tool I tested with a 33-column sheet.">
+<meta property="og:url" content="https://janjuapdf.com/how-to-convert-excel-to-pdf-without-cutting-off-columns">
+<meta property="og:image" content="https://janjuapdf.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert Excel to PDF Without Cutting Off Columns","description":"Excel columns spilling onto extra PDF pages? Why it happens, the fix in Excel and Google Sheets, and a free tool I tested with a 33-column sheet.","datePublished":"2026-12-16","dateModified":"2026-12-16","mainEntityOfPage":"https://janjuapdf.com/how-to-convert-excel-to-pdf-without-cutting-off-columns","image":"https://janjuapdf.com/excel-to-pdf-33-columns-test.png","author":{"@type":"Organization","name":"JanjuaPDF"},"publisher":{"@type":"Organization","name":"JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my Excel PDF have extra pages with only a few columns?","acceptedAnswer":{"@type":"Answer","text":"The sheet is wider than the page. Excel prints at normal size, so the columns that do not fit go onto separate pages after the rows. Set the width to 1 page and use landscape to keep them together."}},{"@type":"Question","name":"How do I fit all columns on one page in Excel?","acceptedAnswer":{"@type":"Answer","text":"On the Page Layout tab, in the Scale to Fit group, set Width to 1 page and Height to Automatic. Then save as PDF. Rows can still go onto more pages, which is normal."}},{"@type":"Question","name":"Can I convert Excel to PDF on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the JanjuaPDF Excel to PDF tool in your phone browser, choose the .xlsx or .csv file and download the PDF. You do not need the Excel app."}},{"@type":"Question","name":"Will my colors, charts and formulas be kept?","acceptedAnswer":{"@type":"Answer","text":"Not with the JanjuaPDF tool. It copies the values you see into a clean table. If you need the exact look with colors and charts, use Save as PDF inside Excel."}},{"@type":"Question","name":"How many columns can fit on one page?","acceptedAnswer":{"@type":"Answer","text":"In my test, 33 columns fitted on one landscape page and stayed readable. At 60 columns everything still fitted, but the text was too small to read, so split very wide sheets into two."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mute:#667085;--brand:#e5322d;--line:#e4e7ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--brand)}
+.nav a.home{color:var(--brand);text-decoration:none;font-size:14px}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin:24px auto}
+h1{margin-top:0;line-height:1.25}
+h2{margin-top:30px;font-size:21px;line-height:1.3}
+h3{margin-top:20px;font-size:17px}
+a{color:var(--brand)}
+.meta{color:var(--mute);font-size:14px;margin:-6px 0 18px}
+.cta{display:inline-block;background:var(--brand);color:#fff;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none}
+.cta:hover{background:#c42a26}
+.note{background:#fff8e6;border:1px solid #f3dd9b;border-radius:10px;padding:10px 14px;font-size:15px}
+.cards{display:grid;gap:14px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit}
+.card:hover{box-shadow:0 6px 18px rgba(20,30,60,.1)}
+.card b{display:block;font-size:18px;color:var(--ink)}
+.card span{color:var(--mute);font-size:15px}
+li{margin:4px 0}
+footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
+footer a{color:var(--mute);margin:0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#f6f7fb}.tablewrap{overflow-x:auto}figure{margin:18px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369534735304653" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ88WKFD40"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PJ88WKFD40');
+</script>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#e5322d">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="/">Janjua<span>PDF</span></a><a class="home" href="/">&larr; Back to tools</a></div></header>
+<main class="wrap">
+<h1>How to Convert Excel to PDF Without Cutting Off Columns</h1>
+<p class="meta">Published December 16, 2026 &middot; JanjuaPDF guides</p>
+<p><a class="cta" href="/excel-to-pdf">Convert Excel to PDF now</a></p>
+<p>You save a spreadsheet as a PDF and get a surprise: page 1 shows only the first few columns, and the rest of the table turns up on page 3 or page 4, cut away from the names it belongs to. Nobody can read a timesheet or a price list like that. This guide explains why it happens and shows three ways to fix it, with the results of my own test.</p>
+<div class="note"><b>Short version:</b> in Excel, go to <b>Page Layout</b>, set <b>Orientation</b> to <b>Landscape</b> and set <b>Width</b> to <b>1 page</b>, then save as PDF. No Excel, or on your phone? Use the free <a href="/excel-to-pdf">Excel to PDF</a> tool, which fits every column into the page width for you.</div>
+<h2>Why the columns get cut off</h2>
+<p>Excel prints your sheet at its normal size on an upright (portrait) page. An A4 page has room for roughly eight or nine columns of normal width. When your sheet is wider than that, Excel does not shrink it. It prints all the rows with the first columns, then starts again with the next set of columns on new pages. In the PDF that looks like your table has been cut into pieces.</p>
+<p>Two other things make it worse:</p>
+<ul>
+<li><b>Empty columns or a stray cell far to the right.</b> Excel prints everything up to the last cell that has something in it, even a single space.</li>
+<li><b>Very wide columns.</b> One column with a long address can push the rest of the table off the page.</li>
+</ul>
+<h2>Fix 1: In Excel on a computer</h2>
+<ol>
+<li>Open your sheet and click the <b>Page Layout</b> tab.</li>
+<li>Click <b>Orientation</b> and choose <b>Landscape</b>. The page turns sideways and has room for more columns.</li>
+<li>In the <b>Scale to Fit</b> group, set <b>Width</b> to <b>1 page</b> and <b>Height</b> to <b>Automatic</b>. Now all columns stay on one page width, and the rows simply continue on the next pages.</li>
+<li>Go to <b>File</b> &gt; <b>Print</b> and look at the preview. If something is still split, open <b>View</b> &gt; <b>Page Break Preview</b> to see where Excel cuts the pages.</li>
+<li>If only part of the sheet should be in the PDF, select those cells and click <b>Page Layout</b> &gt; <b>Print Area</b> &gt; <b>Set Print Area</b>.</li>
+<li>Save it with <b>File</b> &gt; <b>Save As</b> and choose <b>PDF</b> as the file type.</li>
+</ol>
+<p>Microsoft's own help page on <a href="https://support.microsoft.com/en-us/excel/scale-a-worksheet" target="_blank" rel="noopener noreferrer">scaling a worksheet</a> warns that a sheet shrunk too far can become hard to read, and that landscape helps. It also says this scaling option is not available in Excel for the web.</p>
+<h2>Fix 2: In Google Sheets</h2>
+<ol>
+<li>Open the sheet and click <b>File</b> &gt; <b>Print</b>.</li>
+<li>Choose <b>Current sheet</b>, or <b>Selected cells</b> if you only need part of it.</li>
+<li>Set <b>Page orientation</b> to <b>Landscape</b> and <b>Scale</b> to <b>Fit to width</b>.</li>
+<li>Click <b>Next</b>. In Chrome, pick <b>Save as PDF</b> as the destination and save.</li>
+</ol>
+<p>Google explains the print settings on its <a href="https://support.google.com/docs/answer/7663148" target="_blank" rel="noopener noreferrer">Print from Google Sheets</a> help page.</p>
+<h2>Fix 3: Without Excel, on any phone or computer</h2>
+<p>If you have the .xlsx file but no Excel, or you are on your phone, use the free <a href="/excel-to-pdf">Excel to PDF</a> tool. It works in your browser, so the file is not uploaded anywhere.</p>
+<ol>
+<li>Open <a href="/excel-to-pdf">Excel to PDF</a> and choose your .xlsx or .csv file.</li>
+<li>Leave <b>Page layout</b> on <b>Automatic</b>. Sheets with more than seven columns are then printed sideways.</li>
+<li>Press <b>Excel to PDF</b> and download the file.</li>
+</ol>
+<p>The tool turns each sheet into a clean table and makes every column fit inside the page width. If a sheet is very wide, the text gets smaller instead of the columns moving to another page.</p>
+<h2>My test: six sheets, from 3 to 60 columns</h2>
+<p>On 16 December 2026 I made test sheets with invented data and converted each one with the JanjuaPDF tool, page layout on Automatic unless noted.</p>
+<div class="tablewrap"><table>
+<tr><th>Test sheet</th><th>Result</th><th>Pages</th><th>Size</th></tr>
+<tr><td>Sales report: 14 columns, 61 rows</td><td>Sideways, all columns on every page</td><td>2</td><td>44 KB</td></tr>
+<tr><td>Monthly timesheet: 33 columns (name, 31 days, total), 26 rows</td><td>Sideways, all 33 columns on one page, small but readable</td><td>1</td><td>38 KB</td></tr>
+<tr><td>Same timesheet, layout forced to Portrait</td><td>All columns still fit, text even smaller</td><td>1</td><td>38 KB</td></tr>
+<tr><td>Invoice list: 5 columns, 51 rows</td><td>Upright page, normal text size</td><td>2</td><td>25 KB</td></tr>
+<tr><td>Workbook with 2 sheets</td><td>Each sheet starts on its own page, with its name on top</td><td>2</td><td>26 KB</td></tr>
+<tr><td>CSV file with a comma inside a name ("Khan, Ali")</td><td>The name stayed in one cell</td><td>1</td><td>14 KB</td></tr>
+<tr><td>Extreme test: 60 columns</td><td>Everything fitted, but the text was too small to read</td><td>1</td><td>37 KB</td></tr>
+</table></div>
+<figure><img src="/excel-to-pdf-33-columns-test.png" width="1000" height="405" loading="lazy" alt="PDF made from a 33-column Excel timesheet with JanjuaPDF: staff names, Day 1 to Day 31 and Total hours, all on one landscape page"><figcaption>The 33-column timesheet as a PDF: Day 1 to Day 31 and Total hours on one landscape page. The names and hours are invented.</figcaption></figure>
+<p>What I learned:</p>
+<ul>
+<li><b>The test found a real bug.</b> In the first run, the last column of the 33-column timesheet, Total hours, was cut off at the right edge of the page. I fixed the tool the same day and ran all the tests again. The table above shows the results after the fix.</li>
+<li><b>About 35 columns is the practical limit.</b> Up to that, the PDF is easy to read when printed. For wider sheets, split the columns into two sheets, for example days 1 to 15 and days 16 to 31.</li>
+<li><b>Long text wraps instead of being cut.</b> A long address or note goes onto two or three lines inside its own cell.</li>
+<li><b>File size is small.</b> Every PDF was under 50 KB, so it can go by email or WhatsApp without compressing.</li>
+</ul>
+<h2>What the free tool does not copy</h2>
+<ul>
+<li>Colors, borders you drew, charts and pictures. The PDF uses its own simple table style.</li>
+<li>Formulas. You see the result of each formula, which is what you want in a PDF anyway.</li>
+<li>Number formatting such as thousand separators or currency signs. 12,500 shows as 12500. Dates are shown as dates.</li>
+<li>Old .xls files. Open them in Excel or Google Sheets and save as .xlsx first.</li>
+<li>Urdu, Arabic or Chinese letters may not show. For those sheets, use Save as PDF inside Excel or Google Sheets.</li>
+</ul>
+<p>If you need the exact look of your sheet, use Fix 1 or Fix 2. If you just need a tidy, readable PDF with no columns missing, the tool is the quickest way.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why does my Excel PDF have extra pages with only a few columns?</h3><p>The sheet is wider than the page. Excel prints at normal size, so the columns that do not fit go onto separate pages after the rows. Set the width to 1 page and use landscape to keep them together.</p>
+<h3>How do I fit all columns on one page in Excel?</h3><p>On the Page Layout tab, in the Scale to Fit group, set Width to 1 page and Height to Automatic. Then save as PDF. Rows can still go onto more pages, which is normal.</p>
+<h3>Can I convert Excel to PDF on my phone?</h3><p>Yes. Open the JanjuaPDF Excel to PDF tool in your phone browser, choose the .xlsx or .csv file and download the PDF. You do not need the Excel app.</p>
+<h3>Will my colors, charts and formulas be kept?</h3><p>Not with the JanjuaPDF tool. It copies the values you see into a clean table. If you need the exact look with colors and charts, use Save as PDF inside Excel.</p>
+<h3>How many columns can fit on one page?</h3><p>In my test, 33 columns fitted on one landscape page and stayed readable. At 60 columns everything still fitted, but the text was too small to read, so split very wide sheets into two.</p>
+<h2>Free tools mentioned in this guide</h2>
+<ul><li><a href="/excel-to-pdf">Excel to PDF</a></li><li><a href="/pdf-to-excel">PDF to Excel</a></li><li><a href="/merge-pdf">Merge PDF</a></li></ul>
+<h2>More guides</h2>
+<ul><li><a href="/how-to-convert-pdf-bank-statement-to-excel">How to Convert a PDF Bank Statement to Excel for Free</a></li><li><a href="/how-to-make-a-cv-pdf-for-free">How to Make a CV as a PDF for Free (No Sign-up, No Watermark)</a></li><li><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One (Free and Private)</a></li><li><a href="/guides">All guides</a></li></ul>
+<p><a class="cta" href="/excel-to-pdf">Convert Excel to PDF now</a></p>
+</main>
+<footer>&copy; 2026 JanjuaPDF &middot; <a href="/about">About</a> <a href="/guides">Guides</a> <a href="/privacy">Privacy Policy</a> <a href="/terms">Terms</a> <a href="/contact">Contact</a></footer>
+</body>
+</html>

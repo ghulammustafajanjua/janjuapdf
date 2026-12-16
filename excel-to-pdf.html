@@ -174,7 +174,7 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <h2>Frequently asked questions</h2>
 <h3>Is it free?</h3><p>Yes. It is free, needs no account and adds no watermark.</p><h3>Is my file uploaded?</h3><p>No. The PDF is made in your browser, so your data stays on your device.</p><h3>Are formulas, colors and charts kept?</h3><p>The values you see are kept in a clean table with page numbers. Colors, charts, pictures and formulas are not copied.</p><h3>What about many sheets?</h3><p>Every sheet with data gets its own section, starting on a new page with the sheet name on top.</p><h3>Can I convert an old .xls file?</h3><p>Open it in Excel or Google Sheets and save it as .xlsx or .csv first.</p>
 <h2>Related guides</h2>
-<p class="more"><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One</a><a href="/how-to-compress-pdf-for-email">How to Make a PDF Smaller for Email</a><a href="/guides">All PDF guides</a></p>
+<p class="more"><a href="/how-to-convert-excel-to-pdf-without-cutting-off-columns">How to Convert Excel to PDF Without Cutting Off Columns</a><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One</a><a href="/how-to-compress-pdf-for-email">How to Make a PDF Smaller for Email</a><a href="/guides">All PDF guides</a></p>
 <h2>More free PDF tools</h2>
 <p class="more"><a href="/merge-pdf">Merge PDF</a><a href="/split-pdf">Split PDF</a><a href="/jpg-to-pdf">JPG to PDF</a><a href="/pdf-to-jpg">PDF to JPG</a><a href="/watermark-pdf">Add Watermark to PDF</a><a href="/add-page-numbers-to-pdf">Add Page Numbers to PDF</a><a href="/delete-pdf-pages">Delete PDF Pages</a><a href="/reorder-pdf-pages">Reorder PDF Pages</a><a href="/pdf-to-text">PDF to Text</a><a href="/pdf-to-png">PDF to PNG</a><a href="/compress-pdf">Compress PDF</a><a href="/sign-pdf">Sign PDF</a><a href="/organize-pdf">Organize PDF</a><a href="/protect-pdf">Protect PDF</a><a href="/unlock-pdf">Unlock PDF</a><a href="/edit-pdf">Edit PDF</a><a href="/fill-pdf-form">Fill PDF Form</a><a href="/crop-pdf">Crop PDF</a><a href="/scan-to-pdf">Scan to PDF</a><a href="/redact-pdf">Redact PDF</a><a href="/ocr-pdf">OCR PDF</a><a href="/pdf-to-powerpoint">PDF to PowerPoint</a><a href="/pdf-to-word">PDF to Word</a><a href="/compare-pdf">Compare PDF</a><a href="/repair-pdf">Repair PDF</a><a href="/pdf-to-markdown">PDF to Markdown</a><a href="/extract-pdf-pages">Extract PDF Pages</a><a href="/word-to-pdf">Word to PDF</a><a href="/pdf-to-excel">PDF to Excel</a><a href="/create-fillable-pdf">Create Fillable PDF</a></p>
 </div></section>
@@ -697,21 +697,32 @@ async function xls2pdfApply(){
   else if(/\.xlsx$/i.test(f.name))sheets=await c4ReadXlsx(await buf(f));
   else throw new Error('Please choose an .xlsx or .csv file. For old .xls files, open them in Excel and save as .xlsx first.');
   sheets=sheets.filter(s=>s.rows.length);if(!sheets.length)throw new Error('No data found in this file.');
-  const hd=$('x2_hd').value==='1',orSel=$('x2_or').value;const content=[];let total=0;let wide=false;
-  sheets.forEach((s,k)=>{let cols=Math.max(...s.rows.map(r=>r.length));
-    const rows=s.rows.map(r=>Array.from({length:cols},(_,j)=>String(r[j]??'')));
+  const hd=$('x2_hd').value==='1',orSel=$('x2_or').value;const content=[];let total=0;
+  const prep=sheets.map(s=>{const n=Math.max(...s.rows.map(r=>r.length));
+    const rows=s.rows.map(r=>Array.from({length:n},(_,j)=>String(r[j]??'')));
     // drop columns that are empty everywhere
-    const keep=[...Array(cols).keys()].filter(j=>rows.some(r=>r[j]!==''));const body=rows.map(r=>keep.map(j=>r[j]));cols=keep.length;if(!cols)return;
-    if(cols>7)wide=true;total+=body.length;
-    const fs=cols<=6?10:cols<=10?9:cols<=14?8:cols<=20?7:6;
-    if(sheets.length>1)content.push({text:s.name,style:'sh',pageBreak:k&&content.length?'before':undefined});
-    content.push({table:{headerRows:hd&&body.length>1?1:0,widths:Array(cols).fill('*'),dontBreakRows:true,
+    const keep=[...Array(n).keys()].filter(j=>rows.some(r=>r[j]!==''));return {name:s.name,body:rows.map(r=>keep.map(j=>r[j])),cols:keep.length};}).filter(p=>p.cols);
+  const orient=orSel==='auto'?(prep.some(p=>p.cols>7)?'landscape':'portrait'):orSel;
+  const W=(orient==='landscape'?842:595)-48,sum=a=>a.reduce((x,y)=>x+y,0);
+  prep.forEach((p,k)=>{const body=p.body,cols=p.cols;total+=body.length;
+    // fixed column widths so every column fits inside the page width
+    let fs=cols<=6?10:cols<=10?9:cols<=14?8:cols<=20?7:6;
+    const idx=[...Array(cols).keys()];
+    const word=idx.map(j=>Math.max(1,...body.map((r,i)=>Math.max(...r[j].split(/\s+/).map(w=>w.length))*(hd&&i===0?1.1:1))));
+    const full=idx.map(j=>Math.max(1,...body.map(r=>Math.min(r[j].length,40))));
+    const need=f=>word.map(c=>c*f*0.6+7);
+    while(fs>5&&sum(need(fs))>W)fs-=0.5;
+    const mn=need(fs);let widths;
+    if(sum(mn)>=W)widths=mn.map(m=>m*W/sum(mn));
+    else{const want=full.map((c,j)=>Math.max(0,c*fs*0.6+7-mn[j])),extra=W-sum(mn),sw=sum(want);widths=mn.map((m,j)=>m+extra*((sw?want[j]/sw:1/cols)+1/cols)/2);}
+    widths=widths.map(w=>Math.max(2,w-6.5));
+    if(prep.length>1)content.push({text:p.name,style:'sh',pageBreak:k&&content.length?'before':undefined});
+    content.push({table:{headerRows:hd&&body.length>1?1:0,widths,dontBreakRows:true,
       body:body.map((r,i)=>r.map(v=>({text:v,fontSize:fs,bold:hd&&i===0,fillColor:hd&&i===0?'#f1f3f5':(i%2?null:'#fbfcfd'),alignment:/^-?[\d.,]+%?$/.test(v)?'right':'left'})))},
       layout:{hLineColor:()=>'#d0d5dd',vLineColor:()=>'#d0d5dd',hLineWidth:()=>0.5,vLineWidth:()=>0.5,paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>2,paddingBottom:()=>2}});
   });
   if(!content.length)throw new Error('No data found in this file.');
   setStatus('Making your PDF...');
-  const orient=orSel==='auto'?(wide?'landscape':'portrait'):orSel;
   const out=await c4PdfMake({pageSize:'A4',pageOrientation:orient,pageMargins:[24,28,24,28],content,styles:{sh:{fontSize:14,bold:true,margin:[0,0,0,8]}},
     footer:(c,n)=>({text:`${c} / ${n}`,alignment:'center',fontSize:8,color:'#98a2b3',margin:[0,8,0,0]}),info:{title:baseName(f)}});
   dl(out,baseName(f)+'.pdf',PDF);
