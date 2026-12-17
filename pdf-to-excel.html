@@ -91,6 +91,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free, needs no account and adds no watermark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The spreadsheet is made in your browser, which matters for bank statements and invoices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the columns be perfect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple tables, like statements and price lists, usually come out well. Complex layouts with merged cells may need small fixes in Excel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are numbers kept as numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Plain numbers are saved as real numbers, so you can add them up in Excel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "It says no text was found. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your PDF is probably a scan. Run it through OCR PDF first, then convert the searchable PDF."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

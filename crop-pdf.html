@@ -91,6 +91,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Cropping is free, needs no account and adds no watermark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens in your browser, so your file stays on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does cropping lower the quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Text and images keep their quality. Only the visible area of the page changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the cut-off part deleted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is hidden, not erased. Most people never see it, but special software can still find it. To remove private information for good, use Redact PDF instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I crop scanned pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Cropping is a quick way to remove dark scanner edges or extra background from phone scans."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

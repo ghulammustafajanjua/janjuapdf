@@ -95,6 +95,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between redacting and covering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Covering, for example with a white or black box in an editor, only hides the text. It can often still be copied or found. Redacting removes it. Here, every page with a black box is rebuilt as a clean image with the box burned in, so the hidden text is gone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens in your browser. That matters most for the private documents people usually redact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the redacted pages still have selectable text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pages you redact become images, so their text can no longer be selected or searched. Pages without any black box stay exactly as they were."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did Find not find my word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scanned pages are pictures and contain no searchable text. Draw the boxes by hand on those pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I check the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Always open the redacted file and look at every page before you share it."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

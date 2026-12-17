@@ -82,6 +82,38 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the watermark look like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your text is placed diagonally across the middle of every page, semi-transparent so the page stays readable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change how faint it is?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use the opacity box, a smaller number is fainter (for example 0.25)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The watermark is added in your browser."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

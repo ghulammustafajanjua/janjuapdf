@@ -91,6 +91,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Markdown is plain text with simple marks: # for headings and - for list items. It is used by GitHub, Notion, Obsidian, many blogs and AI chat tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are tables and pictures included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only text, headings and lists are converted. Tables become plain lines of text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use Markdown with AI tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clean text with headings is easier for AI chat tools to read than a PDF, so you can paste it in and ask questions about your document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "It says no text was found.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your PDF is probably a scan. Make it searchable with OCR PDF first."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

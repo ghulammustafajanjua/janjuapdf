@@ -91,6 +91,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it needs no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The repair runs in your browser and the file stays on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can every PDF be fixed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If a file is badly damaged or only partly downloaded, some pages may be lost. The best fix is often to download or export the original again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the text not selectable after repair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the file had to be rescued as pictures, the text becomes part of the picture. Use OCR PDF to make it searchable again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What usually damages a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Downloads that stop early, email attachments that were cut off, faulty USB drives and programs that crash while saving."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>

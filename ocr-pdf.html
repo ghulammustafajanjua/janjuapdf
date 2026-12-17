@@ -83,6 +83,54 @@ footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 <meta name="theme-color" content="#e5322d">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is OCR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OCR (optical character recognition) reads the words in a picture. A scanned PDF is just pictures of pages, so you cannot search or copy its text. OCR adds a hidden layer of real text, so you can."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my PDF look different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your pages stay exactly as they were. The text layer is invisible and sits under the picture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The text reader runs inside your browser. Only the reader itself is downloaded the first time, and your file never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clear, straight scans of printed English text work best. Handwriting, very small print, dark or blurry photos give weaker results. Always check important numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "English for now. More languages may be added later."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="/" style="text-decoration:none">Janjua<span>PDF</span></a><div style="color:var(--mute);font-size:14px">100% Free &bull; No signup</div></div></header>
