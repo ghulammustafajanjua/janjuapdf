@@ -333,6 +333,26 @@ function dl(bytes,name,type){
   const a=document.createElement('a');a.href=url;a.download=name;a.textContent='⬇ Download '+name;a.className='btn';
   $('res').appendChild(a);return a;
 }
+// Really remove pages: drop removed pages, their notes and form fields, and everything only they used, so nothing stays hidden in the file
+function cleanDoc(doc){
+  const {PDFName,PDFDict,PDFArray,PDFRef,PDFStream}=PDFLib,cx=doc.context,K=s=>PDFName.of(s),look=o=>o instanceof PDFRef?cx.lookup(o):o;
+  const notes=pg=>{const a=look(pg.get(K('Annots')));return a instanceof PDFArray?a.asArray().filter(r=>r instanceof PDFRef):[];};
+  const pages=[];doc.catalog.Pages().traverse((node,ref)=>{if(node instanceof PDFLib.PDFPageLeaf)pages.push({node,ref});});const keep=new Set(pages.map(p=>p.ref.tag)),used=new Set();
+  pages.forEach(p=>notes(p.node).forEach(r=>used.add(r.tag)));
+  const gone=new Map(),all=cx.enumerateIndirectObjects();
+  for(const [r,o] of all)if(o instanceof PDFDict&&o.get(K('Type'))===K('Page')&&!keep.has(r.tag)){gone.set(r.tag,r);notes(o).forEach(x=>{if(!used.has(x.tag))gone.set(x.tag,x);});}
+  for(const [,o] of all)if(o instanceof PDFDict){const pg=o.get(K('Pg'));if(pg instanceof PDFRef&&gone.has(pg.tag))['ActualText','Alt','E','T'].forEach(k=>o.delete(K(k)));}
+  gone.forEach(r=>cx.delete(r));
+  const field=r=>{const d=look(r);if(!(d instanceof PDFDict))return false;const k=look(d.get(K('Kids')));if(!(k instanceof PDFArray)||!k.size())return true;for(let i=k.size()-1;i>=0;i--)if(!field(k.get(i)))k.remove(i);return k.size()>0;};
+  const form=look(doc.catalog.get(K('AcroForm')));
+  if(gone.size&&form instanceof PDFDict)['Fields','CO'].forEach(n=>{const a=look(form.get(K(n)));if(a instanceof PDFArray)for(let i=a.size()-1;i>=0;i--)if(!field(a.get(i)))a.remove(i);});
+  const seen=new Set(),todo=Object.values(cx.trailerInfo).filter(Boolean);
+  while(todo.length){let o=todo.pop();if(o instanceof PDFRef){if(seen.has(o.tag))continue;seen.add(o.tag);o=cx.lookup(o);}
+    if(o instanceof PDFStream)o=o.dict;
+    if(o instanceof PDFDict)for(const [,v] of o.entries())todo.push(v);else if(o instanceof PDFArray)for(const v of o.asArray())todo.push(v);}
+  for(const [r] of cx.enumerateIndirectObjects())if(!seen.has(r.tag))cx.delete(r);
+  return doc;
+}
 function parseRange(str,n){
   const out=[];
   for(const part of str.split(',')){
@@ -368,13 +388,13 @@ async split(){
     const idx=parseRange(opt('range'),n);
     const out=await PDFDocument.create();
     (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
-    dl(await out.save(),baseName(f)+'-pages.pdf',PDF);
+    dl(await cleanDoc(out).save(),baseName(f)+'-pages.pdf',PDF);
   }else{
     const zip=new JSZip();
     for(let i=0;i<n;i++){
       const o=await PDFDocument.create();
       const [p]=await o.copyPages(src,[i]);o.addPage(p);
-      zip.file(`${baseName(f)}-page-${i+1}.pdf`,await o.save());
+      zip.file(`${baseName(f)}-page-${i+1}.pdf`,await cleanDoc(o).save());
       setStatus(`Splitting page ${i+1} of ${n}...`);
     }
     dl(await zip.generateAsync({type:'uint8array'}),baseName(f)+'-split.zip','application/zip');
@@ -515,7 +535,7 @@ async delpages(){
   const idx=[...new Set(parseRange(opt('range'),n))];
   if(idx.length>=n)throw new Error('You cannot delete every page. Keep at least one page.');
   idx.sort((a,b)=>b-a).forEach(i=>doc.removePage(i));
-  dl(await doc.save(),baseName(f)+'-edited.pdf',PDF);
+  dl(await cleanDoc(doc).save(),baseName(f)+'-edited.pdf',PDF);
 },
 async reorder(){
   const f=files[0];const src=await PDFDocument.load(await buf(f));const n=src.getPageCount();
@@ -620,11 +640,11 @@ async function extractApply(){
   const idx=[...EX.sel].sort((a,b)=>a-b);
   if($('ex_sep').checked&&idx.length>1){
     const zip=new JSZip();
-    for(const i of idx){setStatus(`Saving page ${i+1}...`);const o=await PDFDocument.create();const [p]=await o.copyPages(src,[i]);o.addPage(p);zip.file(`${baseName(f)}-page-${i+1}.pdf`,await o.save());}
+    for(const i of idx){setStatus(`Saving page ${i+1}...`);const o=await PDFDocument.create();const [p]=await o.copyPages(src,[i]);o.addPage(p);zip.file(`${baseName(f)}-page-${i+1}.pdf`,await cleanDoc(o).save());}
     dl(await zip.generateAsync({type:'uint8array'}),baseName(f)+'-pages.zip','application/zip');
   }else{
     const o=await PDFDocument.create();(await o.copyPages(src,idx)).forEach(p=>o.addPage(p));
-    dl(await o.save(),`${baseName(f)}-extracted.pdf`,PDF);
+    dl(await cleanDoc(o).save(),`${baseName(f)}-extracted.pdf`,PDF);
   }
   const p=document.createElement('p');p.textContent=`Extracted ${idx.length} page${idx.length>1?'s':''}: ${exText()}.`;$('res').appendChild(p);
 }

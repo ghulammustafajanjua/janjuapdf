@@ -14,7 +14,8 @@
 <meta property="og:url" content="https://janjuapdf.com/how-to-delete-pages-from-pdf">
 <meta property="og:image" content="https://janjuapdf.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Delete Pages From a PDF (or Keep Only the Pages You Need)", "description": "Remove unwanted pages from a PDF, or extract only the pages you need. Clear steps, page-number examples and common mistakes to avoid.", "datePublished": "2026-10-11", "dateModified": "2026-10-11", "mainEntityOfPage": "https://janjuapdf.com/how-to-delete-pages-from-pdf", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Delete Pages From a PDF (or Keep Only the Pages You Need)", "description": "Remove unwanted pages from a PDF, or extract only the pages you need. Clear steps, page-number examples and common mistakes to avoid.", "datePublished": "2026-10-11", "dateModified": "2026-12-19", "mainEntityOfPage": "https://janjuapdf.com/how-to-delete-pages-from-pdf", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I delete more than one page at a time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Separate the pages with commas and use a dash for a range. For example, 2,5-7 removes pages 2, 5, 6 and 7."}},{"@type":"Question","name":"Is the deleted page really gone from the file?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool removes the page together with its text and form fields, and the pictures that only that page used. Some PDFs keep one shared picture list for all pages, so for a very sensitive file, save the pages you keep with PDF to JPG and make a new PDF from those images."}},{"@type":"Question","name":"Can I get a deleted page back?","acceptedAnswer":{"@type":"Answer","text":"Not from the new file. Your original PDF is not changed, so keep it in case you need the page later."}},{"@type":"Question","name":"Will the PDF get smaller when I delete pages?","acceptedAnswer":{"@type":"Answer","text":"Usually yes, most of all with scans. In my test, removing 2 of 10 scanned pages took the file from 3,532 KB to 2,826 KB."}},{"@type":"Question","name":"Can I delete pages by looking at them instead of typing numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Organize PDF shows a small preview of every page, and you can remove the ones you do not want."}}]}</script>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mute:#667085;--brand:#e5322d;--line:#e4e7ee}
 *{box-sizing:border-box}
@@ -42,7 +43,7 @@ a{color:var(--brand)}
 li{margin:4px 0}
 footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute);margin:0 6px}
-</style>
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#f6f7fb}.tablewrap{overflow-x:auto}figure{margin:18px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369534735304653" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ88WKFD40"></script>
@@ -61,7 +62,7 @@ footer a{color:var(--mute);margin:0 6px}
 <header><div class="wrap nav"><a class="logo" href="/">Janjua<span>PDF</span></a><a class="home" href="/">&larr; Back to tools</a></div></header>
 <main class="wrap">
 <h1>How to Delete Pages From a PDF (or Keep Only the Pages You Need)</h1>
-<p class="meta">Published October 11, 2026 &middot; JanjuaPDF guides</p>
+<p class="meta">Published October 11, 2026 &middot; Updated December 19, 2026 &middot; JanjuaPDF guides</p>
 <p><a class="cta" href="/delete-pdf-pages">Delete PDF pages now</a></p>
 <p>A PDF often contains pages you do not want to share: a blank page at the end, a cover sheet, pages with private details, or pages that belong to another document. You can remove them without opening any special software.</p>
 <h2>Step by step: delete pages</h2>
@@ -80,6 +81,23 @@ footer a{color:var(--mute);margin:0 6px}
 <li><code>1,5-8,12</code> mixes single pages and ranges.</li>
 </ul>
 <p class="note">Important: the numbers mean the position of the page in the file, counted from 1. They do <b>not</b> mean the number printed on the page. If your PDF has a cover and the first printed page number is on the third page, you must type 3, not 1.</p>
+<h2>My test: a 10-page scanned statement</h2>
+<p>On 19 December 2026 I made a sample 10-page scan of 3,532 KB, typed different page numbers into the tool and opened every new file.</p>
+<div class="tablewrap"><table>
+<tr><th>I typed</th><th>Pages left</th><th>New file size</th></tr>
+<tr><td><code>2</code></td><td>9</td><td>3,179 KB</td></tr>
+<tr><td><code>1,10</code></td><td>8 (first and last page gone)</td><td>2,826 KB</td></tr>
+<tr><td><code>3-5</code></td><td>7</td><td>2,474 KB</td></tr>
+<tr><td><code>1-9</code></td><td>1 (only page 10)</td><td>356 KB</td></tr>
+<tr><td><code>9-12</code></td><td>Not allowed</td><td>The tool says the PDF has only 10 pages</td></tr>
+<tr><td><code>1-10</code></td><td>Not allowed</td><td>The tool asks you to keep at least one page</td></tr>
+<tr><td><code>two</code></td><td>Not allowed</td><td>Use numbers, not words</td></tr>
+</table></div>
+<figure><img src="/delete-pdf-pages-test.png" width="813" height="502" loading="lazy" alt="Delete PDF Pages tool with a 3532 KB bank statement, 1,10 typed in the pages box and a download button"><figcaption>Removing the first and the last page in one step. The file is a sample, not a real statement.</figcaption></figure>
+<p>In a scan, every page weighs about the same, so each deleted page made this file about 353 KB smaller. If you only need a smaller file and want to keep all pages, use <a href="/compress-pdf">Compress PDF</a> instead.</p>
+<h3>A fault I found and fixed</h3>
+<p>While preparing this test I found a fault in our own tool. A deleted page was no longer shown, but its content could still be inside the new file, where someone with technical skills might find it. I fixed this on 19 December 2026. Now the tool takes the deleted page out of the file too. I checked it by searching inside the new files for a secret word that was only on the deleted page, and it was gone.</p>
+<p class="note">If you used our Delete PDF Pages tool before this date to remove a page with private details, and you still share that file, please delete the page again from your original PDF and use the new copy.</p>
 <h2>Keeping pages instead of deleting them</h2>
 <p>Sometimes it is easier to say which pages you want to keep. If you have a 40-page document and only need pages 10 to 12, use <a href="/split-pdf">Split PDF</a>, choose the range mode and type <code>10-12</code>. You will get a new PDF with only those pages.</p>
 <h2>Fixing mistakes</h2>
@@ -90,11 +108,22 @@ footer a{color:var(--mute);margin:0 6px}
 <li><b>The order is wrong afterwards.</b> Use <a href="/reorder-pdf-pages">Reorder PDF Pages</a>.</li>
 </ul>
 <h2>Before you share a document</h2>
-<p>If you remove pages to protect private information, check the new file carefully. Look at every remaining page, and remember that deleting pages does not hide details written on pages you keep.</p>
+<p>If you remove pages to protect private information, check the new file carefully. Look at every remaining page, and remember that deleting pages does not hide details written on pages you keep. For a name or number on a page you must keep, use <a href="/redact-pdf">Redact PDF</a>.</p>
 <h2>Is it safe?</h2>
 <p>Yes. The pages are removed inside your browser, and your PDF is not uploaded to our servers.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I delete more than one page at a time?</h3>
+<p>Yes. Separate the pages with commas and use a dash for a range. For example, 2,5-7 removes pages 2, 5, 6 and 7.</p>
+<h3>Is the deleted page really gone from the file?</h3>
+<p>Yes. The tool removes the page together with its text and form fields, and the pictures that only that page used. Some PDFs keep one shared picture list for all pages, so for a very sensitive file, save the pages you keep with PDF to JPG and make a new PDF from those images.</p>
+<h3>Can I get a deleted page back?</h3>
+<p>Not from the new file. Your original PDF is not changed, so keep it in case you need the page later.</p>
+<h3>Will the PDF get smaller when I delete pages?</h3>
+<p>Usually yes, most of all with scans. In my test, removing 2 of 10 scanned pages took the file from 3,532 KB to 2,826 KB.</p>
+<h3>Can I delete pages by looking at them instead of typing numbers?</h3>
+<p>Yes. <a href="/organize-pdf">Organize PDF</a> shows a small preview of every page, and you can remove the ones you do not want.</p>
 <h2>Free tools mentioned in this guide</h2>
-<ul><li><a href="/delete-pdf-pages">Delete PDF Pages</a></li><li><a href="/split-pdf">Split PDF</a></li><li><a href="/reorder-pdf-pages">Reorder PDF Pages</a></li></ul>
+<ul><li><a href="/delete-pdf-pages">Delete PDF Pages</a></li><li><a href="/split-pdf">Split PDF</a></li><li><a href="/reorder-pdf-pages">Reorder PDF Pages</a></li><li><a href="/redact-pdf">Redact PDF</a></li></ul>
 <h2>More guides</h2>
 <ul><li><a href="/how-to-compress-pdf-for-email">How to Make a PDF Smaller for Email (Free, No Upload)</a></li><li><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One (Free and Private)</a></li><li><a href="/how-to-copy-text-from-pdf">How to Copy Text From a PDF (and What to Do When You Can&#x27;t)</a></li><li><a href="/guides">All guides</a></li></ul>
 <p><a class="cta" href="/delete-pdf-pages">Delete PDF pages now</a></p>

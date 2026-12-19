@@ -14,7 +14,8 @@
 <meta property="og:url" content="https://janjuapdf.com/how-to-split-pdf-into-separate-pages">
 <meta property="og:image" content="https://janjuapdf.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Split a PDF Into Separate Pages or Extract Page Ranges", "description": "Split a PDF so every page becomes its own file, or pull out just the pages you need, such as 1-3,5. Free, step-by-step and private.", "datePublished": "2026-10-13", "dateModified": "2026-10-13", "mainEntityOfPage": "https://janjuapdf.com/how-to-split-pdf-into-separate-pages", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Split a PDF Into Separate Pages or Extract Page Ranges", "description": "Split a PDF so every page becomes its own file, or pull out just the pages you need, such as 1-3,5. Free, step-by-step and private.", "datePublished": "2026-10-13", "dateModified": "2026-12-19", "mainEntityOfPage": "https://janjuapdf.com/how-to-split-pdf-into-separate-pages", "author": {"@type": "Organization", "name": "JanjuaPDF"}, "publisher": {"@type": "Organization", "name": "JanjuaPDF"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I save just one page of a PDF?","acceptedAnswer":{"@type":"Answer","text":"Open Split PDF, choose the page range mode and type only that page number, for example 4. You get a new PDF with one page."}},{"@type":"Question","name":"Why did I get a ZIP file?","acceptedAnswer":{"@type":"Answer","text":"When every page becomes its own PDF, the tool puts all the files in one ZIP so you download them together. Open the ZIP on your phone or computer to see the single PDFs."}},{"@type":"Question","name":"Does splitting reduce the quality?","acceptedAnswer":{"@type":"Answer","text":"No. Pages are copied as they are. Text stays selectable and pictures are not compressed again."}},{"@type":"Question","name":"Can I split a PDF that has a password?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Remove the password first with Unlock PDF. You need to know the password."}},{"@type":"Question","name":"Can I change the order of the pages while splitting?","acceptedAnswer":{"@type":"Answer","text":"Yes, in range mode. The new PDF follows the order you type, so 5,1 puts page 5 before page 1."}}]}</script>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mute:#667085;--brand:#e5322d;--line:#e4e7ee}
 *{box-sizing:border-box}
@@ -42,7 +43,7 @@ a{color:var(--brand)}
 li{margin:4px 0}
 footer{padding:22px 0;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute);margin:0 6px}
-</style>
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}th{background:#f6f7fb}.tablewrap{overflow-x:auto}figure{margin:18px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369534735304653" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ88WKFD40"></script>
@@ -61,7 +62,7 @@ footer a{color:var(--mute);margin:0 6px}
 <header><div class="wrap nav"><a class="logo" href="/">Janjua<span>PDF</span></a><a class="home" href="/">&larr; Back to tools</a></div></header>
 <main class="wrap">
 <h1>How to Split a PDF Into Separate Pages or Extract Page Ranges</h1>
-<p class="meta">Published October 13, 2026 &middot; JanjuaPDF guides</p>
+<p class="meta">Published October 13, 2026 &middot; Updated December 19, 2026 &middot; JanjuaPDF guides</p>
 <p><a class="cta" href="/split-pdf">Split a PDF now</a></p>
 <p>A long PDF is not always convenient. You may need only the invoice on page 4, one chapter of a scanned book, or each page as its own file so you can send them to different people. Splitting a PDF solves all of these, and you can do it in your browser without installing anything.</p>
 <h2>Two ways to split</h2>
@@ -91,6 +92,19 @@ footer a{color:var(--mute);margin:0 6px}
 <li>Several parts at once, separated by commas: <code>1-3,7,10-12</code></li>
 </ul>
 <p>The first page of the document is page 1, even if the printed number on the page is different. If you type a page that does not exist, the tool will tell you.</p>
+<h2>My test: a 12-page scanned book chapter</h2>
+<p>On 19 December 2026 I made a sample 12-page scan of 4,231 KB and split it in different ways. Then I opened every file to see which pages were inside.</p>
+<div class="tablewrap"><table>
+<tr><th>What I chose</th><th>What I got</th><th>Size</th></tr>
+<tr><td>Every page as a separate PDF</td><td>A ZIP with 12 PDFs, named Course-book-page-1.pdf to Course-book-page-12.pdf</td><td>350 to 356 KB each</td></tr>
+<tr><td>Range <code>4</code></td><td>1 page</td><td>352 KB</td></tr>
+<tr><td>Range <code>1-3,5,8-10</code></td><td>7 pages in one PDF</td><td>2,467 KB</td></tr>
+<tr><td>Range <code>10-8</code></td><td>3 pages in reverse order: 10, 9, 8</td><td>1,061 KB</td></tr>
+<tr><td>Range <code>5,1</code></td><td>2 pages: page 5 first, then page 1</td><td>703 KB</td></tr>
+<tr><td>Range <code>11-14</code></td><td>Stopped, because the PDF has only 12 pages</td><td>No file</td></tr>
+</table></div>
+<figure><img src="/split-pdf-range-test.png" width="813" height="504" loading="lazy" alt="Split PDF tool in page range mode with 1-3,5,8-10 typed and a Download Course-book-pages.pdf button"><figcaption>Range mode: pages 1 to 3, 5, and 8 to 10 in one new PDF.</figcaption></figure>
+<p>Two things are useful to know. The tool follows the order you type, so <code>5,1</code> puts page 5 first. And splitting is a good answer to an email limit: the whole chapter was 4,231 KB, but a single page was about 353 KB.</p>
 <h2>Split or delete: which one should I use?</h2>
 <p>They give a similar result from two directions. Use <b>Split</b> when you know which pages you want to <b>keep</b>. Use <a href="/delete-pdf-pages">Delete PDF Pages</a> when you know which pages you want to <b>remove</b>. Our guide <a href="/how-to-delete-pages-from-pdf">How to Delete Pages From a PDF</a> explains the second way.</p>
 <h2>Good to know</h2>
@@ -98,11 +112,23 @@ footer a{color:var(--mute);margin:0 6px}
 <li>Your original file is not changed. You always get new files.</li>
 <li>If you need the pieces back together later, use <a href="/merge-pdf">Merge PDF</a>.</li>
 <li>The pieces are usually smaller than the full document, which can help when a file is too big to email.</li>
+<li>To pick pages by looking at them, use <a href="/extract-pdf-pages">Extract PDF Pages</a>.</li>
 </ul>
 <h2>Is it safe?</h2>
 <p>Yes. Splitting runs inside your own browser, so your PDF is not uploaded to our servers.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I save just one page of a PDF?</h3>
+<p>Open Split PDF, choose the page range mode and type only that page number, for example 4. You get a new PDF with one page.</p>
+<h3>Why did I get a ZIP file?</h3>
+<p>When every page becomes its own PDF, the tool puts all the files in one ZIP so you download them together. Open the ZIP on your phone or computer to see the single PDFs.</p>
+<h3>Does splitting reduce the quality?</h3>
+<p>No. Pages are copied as they are. Text stays selectable and pictures are not compressed again.</p>
+<h3>Can I split a PDF that has a password?</h3>
+<p>Not directly. Remove the password first with <a href="/unlock-pdf">Unlock PDF</a>. You need to know the password.</p>
+<h3>Can I change the order of the pages while splitting?</h3>
+<p>Yes, in range mode. The new PDF follows the order you type, so 5,1 puts page 5 before page 1.</p>
 <h2>Free tools mentioned in this guide</h2>
-<ul><li><a href="/split-pdf">Split PDF</a></li><li><a href="/merge-pdf">Merge PDF</a></li><li><a href="/delete-pdf-pages">Delete PDF Pages</a></li></ul>
+<ul><li><a href="/split-pdf">Split PDF</a></li><li><a href="/merge-pdf">Merge PDF</a></li><li><a href="/delete-pdf-pages">Delete PDF Pages</a></li><li><a href="/extract-pdf-pages">Extract PDF Pages</a></li></ul>
 <h2>More guides</h2>
 <ul><li><a href="/how-to-compress-pdf-for-email">How to Make a PDF Smaller for Email (Free, No Upload)</a></li><li><a href="/how-to-merge-pdf-files">How to Merge PDF Files Into One (Free and Private)</a></li><li><a href="/how-to-delete-pages-from-pdf">How to Delete Pages From a PDF (or Keep Only the Pages You Need)</a></li><li><a href="/guides">All guides</a></li></ul>
 <p><a class="cta" href="/split-pdf">Split a PDF now</a></p>
